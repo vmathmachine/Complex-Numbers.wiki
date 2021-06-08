@@ -12,8 +12,9 @@ That Complex_Number will henceforth be referred to as the prefix.
 
 ## Constructors:
 
+
 **Complex()**
-(No parameters)  Returns instance of 0+0i
+Returns instance of 0+0i
 
 **Complex(double x)**
 Returns instance of x+0i
@@ -24,9 +25,12 @@ Returns instance of x+yi
 
 ## Basic Functions:
 
+
 **Complex copy()**
 
 Returns a deep copy of the prefix.  That is, it creates a new instance of Complex that has identical real and imaginary parts, but a different hash code and reference ID.
+
+***
 
 **void set(double x, double y)**
 
@@ -35,6 +39,8 @@ Sets the real and imaginary parts equal to x and y, respectively, without changi
 **void set(Complex z)**
 
 Sets the real and imaginary parts equal to z.re and z.im, respectively, without changing the reference or hash code.
+
+***
 
 **boolean equals(Complex z)**
 
@@ -95,6 +101,8 @@ There's also an extra rule to consider.  If one of the components is significant
 
 Returns what I call the "lazy absolute value" of the prefix.  This is not an official mathematical function, but it is still useful nonetheless.  It returns whichever of the two components, re or im, has the largest absolute value.  More specifically, it returns the absolute value of that component; the result is never negative.  The purpose of this is to determine the approximate size of the input without using square roots (as with absolute value) or risking the overflow/underflow limit (as with the absolute square).  It also differs from the absolute square in that it doesn't require multiplications.  It is very useful for scaling a number up or down to a size at which certain operations are easier to perform.
 
+***
+
 **boolean isRoot()**
 
 Returns true if the prefix is the principal square root of something, false otherwise.  This is easy to test, as the principal square root will always either have a positive real part, or a zero real part and a nonnegative imaginary part.  Since all numbers are *a* square root, this test boils down to the simple expression:
@@ -103,6 +111,8 @@ Returns true if the prefix is the principal square root of something, false othe
 **int csgn()**
 
 Returns the prefix divided by the square root of its square.  (Except when the prefix is 0, then it just returns 1)  Simplified, it returns 1 if isRoot() is true, -1 if isRoot() is false.
+
+***
 
 **Complex mulsgn(double a)**
 
@@ -120,6 +130,8 @@ Does the same thing as mulsgn(double), but instead of looking at the sign of a d
 
 Does the same thing as muleqsgn(double), but instead of looking at the sign of a double, it looks at the csgn of the Complex parameter.  Just like last time, the prefix is affected.
 
+***
+
 **Complex abs2()**
 
 (Not an official math function) Returns a copy of the prefix if isRoot() is true, returns a negated copy if isRoot() is false.  In other words, it returns √(prefix²).
@@ -128,6 +140,8 @@ Does the same thing as muleqsgn(double), but instead of looking at the sign of a
 ## Basic Arithmetic:
 Note that it might be useful to look at the implementation details to get a sense of how computationally expensive each function is.
 Also note that all functions containing "eq" at the end will change the prefix's re and im components.
+
+***
 
 **Complex add(double a)**
 
@@ -149,6 +163,8 @@ Creates a new instance equal to the prefix divided by a+0i.
 
 Creates a new instance equal to the prefix times 0+ai.
 
+***
+
 **Complex add(Complex a)**
 
 Creates a new instance equal to the prefix plus a.
@@ -165,6 +181,8 @@ Creates a new instance equal to the prefix times a.
 
 Creates a new instance equal to the prefix divided by a.
 
+***
+
 **Complex addeq(Complex a)**
 
 Adds Complex a to the prefix and returns the prefix.
@@ -180,6 +198,8 @@ Multiplies the prefix by Complex a and returns the prefix.
 **Complex diveq(Complex a)**
 
 Divides the prefix by Complex a and returns the prefix.
+
+***
 
 **Complex muleqI(double a)**
 
@@ -219,6 +239,8 @@ Returns a copy times +i
 
 Returns a copy times -i
 
+***
+
 **Complex negeq()**
 
 Negates and returns the prefix
@@ -257,6 +279,8 @@ Returns the polar argument, equal to the angle counterclockwise from the positiv
 
 Returns the reciprocal of the prefix, equivalent to the conjugate divided by the absolute square.  Implementation details can be found [here](https://github.com/vmathmachine/Complex-Numbers/wiki/inv).
 
+***
+
 **Complex sq()**
 
 Returns the square of the prefix.  More specifically, it returns new Complex((re+im)*(re-im), 2*re*im).  The way the real part is implemented is important as it saves on multiplications as well as helps avoid roundoff errors.
@@ -264,6 +288,8 @@ Returns the square of the prefix.  More specifically, it returns new Complex((re
 **Complex cub()**
 
 Returns the cube.  Implemented as mul(sq())
+
+***
 
 **Complex sqrt()**
 
@@ -273,6 +299,8 @@ Returns the principle square root of the prefix.  Implementation details as well
 
 Returns the principle cube root of the prefix.  Except when the prefix is a negative real number, then it returns the negative real cube root.  Unlike with the square root, Casus Irreducibilis prevents us from representing angle trisection in terms of arithmetic operations, radicals, and real numbers.  Thus, the only way to implement the cube root of a complex number is to convert to polar, cube root the magnitude and divide the angle by 3, then convert back to rectangular and return the result.  (Technically, it would be mathematically easier to use numerical methods to solve the cube root, but that would only be advantageous if implemented in a lower level language.  Since trigonometry and powers are built into the ALU, this ends up being faster in java due to there being less overhead).
 
+***
+
 **Complex exp()**
 
 Returns Euler's number e raised to the power of the prefix.  Due to Euler's identity, this is equal to exp(re)\*(cos(im)+i\*sin(im)).
@@ -280,6 +308,8 @@ Returns Euler's number e raised to the power of the prefix.  Due to Euler's iden
 **Complex ln()**
 
 Returns the natural (base e) logarithm of the prefix.  More specifically, it returns the principle natural logarithm, since there are infinitely many.  Due to Euler's identity, this is equal to ln|prefix| + argument\*i.
+
+***
 
 **Complex pow(int a)**
 
@@ -298,6 +328,8 @@ Raises the prefix to the power of Complex number a.  If the prefix is, by some c
 
 It should be noted that rounding and modulos are not officially defined for non-real numbers (heck, they're not even officially defined for negative numbers).  This library uses an implementation that, while seemingly makeshift, is actually somewhat practical, and is rather useful in certain fields, such as extending the Riemann Siegel algorithm for the Riemann Zeta function to numbers not on the critical strip.
 
+***
+
 **double floor()**
 
 Returns the floor of the real part.
@@ -309,6 +341,8 @@ Returns the ceiling of the real part.
 **double round()**
 
 Returns the real part rounded to the nearest integer.
+
+***
 
 **Complex mod(Complex a)**
 
