@@ -85,6 +85,7 @@ sin(atan2(y,x)/2) = sin(sgn(y)\*acos(x/√(x²+y²))/2) = sgn(y) \* √(( 1 - x/
 
 That's most of the algorithm.  However, there are a few slight technicalities and optimizations.
 For one thing, if you multiply together the real and imaginary parts of √(x+yi), you are guaranteed to get y/2.
+
 PROOF:
 Let's say u and v are the real and imaginary parts of √(x+yi) respectively
 
@@ -98,7 +99,7 @@ y=2uv
 
 y/2=uv
 
-Since division is much less computationally expensive that square roots, the Complex Number Library takes advantage of the above fact by
+Since division is much less computationally expensive than square roots, the Complex Number Library takes advantage of the above fact by
 only computing u, the solving v by dividing y/(2\*u).
 
 This speeds up calculations considerably.  Whereas before, you'd be performing 3 square roots (one of which is used to find the absolute value), this way, you only need 2 square roots, albeit at the cost of one additional division.
