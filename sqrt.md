@@ -84,6 +84,9 @@ sin(atan2(y,x)/2) = sin(sgn(y)\*acos(x/√(x²+y²))/2) = sgn(y) \* √(( 1 - x/
 √(x+yi) = √((|x+yi|+x)/2) + isgn(y)√((|x+yi|-x)/2)
 
 That's most of the algorithm.  However, there are a few slight technicalities and optimizations.
+
+### A few slight technicalities and optimizations
+
 For one thing, if you multiply together the real and imaginary parts of √(x+yi), you are guaranteed to get y/2.
 
 PROOF:
@@ -131,14 +134,14 @@ If we were to apply the original formula, where we solve both u and v independen
 
 √(-1E17+0.01i) = 0 + 3.16227766E27i
 
-The imaginary component is correct, but the real component isn't.  Thus, our optimization not only improves efficiency, but actually removes roundoff error.  It makes sure that, of the two components, we pick whichever one is guaranteed never to cancel out and create and underflow, then solve for the other component as a function of that.  It's the best of both worlds.
+The imaginary component is correct, but the real component isn't.  This should hopefully make sense, since last time we tried to find the real part with square roots, we got the wrong answer of 0.  Thus, our optimization not only improves efficiency, but actually removes roundoff error.  It makes sure that, of the two components, we pick whichever one is guaranteed never to cancel out and create an underflow, then solve for the other component as a function of that.  It's the best of both worlds.
 
 
 # What about overflow?
 
-The square root doesn't have much room for overflow error.  There are very few cases where our input isn't infinite but our output still overflows.  But, it can still happen.  If |x+yi|+|x| surpasses the overflow limit, even though x+yi doesn't, then that's a special case.  Our formula will fail, since even though (|x+yi|±x)/2 won't overflow, |x+yi|±x will.  It's that crucial divide by two step that trips it up.  How do we solve this?  Well...lazily.  We just divide our number by 4, take the square root, then multiply by 2.  Simple...but effective.
+The square root doesn't have much room for overflow error.  There are very few cases where our input isn't infinite but our output still overflows.  But, it can still happen.  If |x+yi|+|x| surpasses the overflow limit, even though x+yi doesn't, then that's a special case.  Our formula will fail, since even though (|x+yi|±x)/2 isn't an overflow, |x+yi|±x is.  It's that crucial "divide by two step" that trips it up.  How do we solve this?  Well...lazily.  We just divide our number by 4, take the square root, then multiply back by 2.  Simple...but effective.
 
-In the case that the input is an overflow, the output can also be expected to overflow.  Admittedly, this library has very, very poor support for special cases involving infinity.  However, for square roots, all the cases are covered.
+In the case that the input is an overflow, the output can also be expected to overflow.  Admittedly, this library has very, very poor support for special cases involving infinity.  However, for square roots, most of the cases are covered pretty well.
 
 √(∞+yi)=∞
 
