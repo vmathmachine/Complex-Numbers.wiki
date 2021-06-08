@@ -36,21 +36,21 @@ r^k * e^(k*Θi)
 
 Thus, if we wanted to take the square root of x+yi, we would first convert to polar, raise that to the power of 0.5, and convert back to rectangular
 
-x+yi = √(x²+y²) * e^(atan2(y,x)*i)
+x+yi = √(x²+y²) * e^(atan2(y,x)\*i)
 √(x+yi) = (x²+y²)^(1/4) * e^(atan2(y,x)/2 * i)
 
 Convert back to rectangular:
-(x²+y²)^(1/4) * (cos(atan2(y,x)/2) + i*sin(atan2(y,x)/2))
+(x²+y²)^(1/4) * (cos(atan2(y,x)/2) + i\*sin(atan2(y,x)/2))
 
 Thanks to our half angle formulas, we get
-cos(atan2(y,x)/2) = cos(sgn(y)*acos(x/√(x²+y²))/2) = √(( x/√(x²+y²) + 1)/2) = √((√(x²+y²+x))/2) / (x²+y²)^0.25
-sin(atan2(y,x)/2) = sin(sgn(y)*acos(x/√(x²+y²))/2) = sgn(y) * √(( 1 - x/√(x²+y²) )/2) = sgn(y) * √((√(x²+y²)-x)/2) / (x²+y²)^0.25
+cos(atan2(y,x)/2) = cos(sgn(y)\*acos(x/√(x²+y²))/2) = √(( x/√(x²+y²) + 1)/2) = √((√(x²+y²+x))/2) / (x²+y²)^0.25
+sin(atan2(y,x)/2) = sin(sgn(y)\*acos(x/√(x²+y²))/2) = sgn(y) \* √(( 1 - x/√(x²+y²) )/2) = sgn(y) \* √((√(x²+y²)-x)/2) / (x²+y²)^0.25
 
 (Where sgn returns 1 if the input is positive, -1 if the input is negative.  While sgn(0) is technically 0, for the sake of this calculation, as well as the convention that √(-1) = +i, it's best to assume here that sgn(0)=1)
 
-√(x+yi) = (x²+y²)^(1/4) * (cos(atan2(y,x)/2) + i*sin(atan2(y,x)/2))
-√(x+yi) = (x²+y²)^(1/4) * (√((√(x²+y²)+x)/2) / (x²+y²)^0.25 + i*sgn(y) * √((√(x²+y²)-x)/2) / (x²+y²)^0.25)
-√(x+yi) = ( √((√(x²+y²)+x)/2) + i*sgn(y)* √((√(x²+y²)-x)/2) )
+√(x+yi) = (x²+y²)^(1/4) \* (cos(atan2(y,x)/2) + i\*sin(atan2(y,x)/2))
+√(x+yi) = (x²+y²)^(1/4) \* (√((√(x²+y²)+x)/2) / (x²+y²)^0.25 + i\*sgn(y) \* √((√(x²+y²)-x)/2) / (x²+y²)^0.25)
+√(x+yi) = ( √((√(x²+y²)+x)/2) + i\*sgn(y)\* √((√(x²+y²)-x)/2) )
 √(x²+y²) = |x+yi|
 √(x+yi) = √((|x+yi|+x)/2) + isgn(y)√((|x+yi|-x)/2)
 
@@ -65,7 +65,7 @@ y=2uv
 y/2=uv
 
 Since division is much less computationally expensive that square roots, the Complex Number Library takes advantage of the above fact by
-only computing u, the solving v by dividing y/(2*u).
+only computing u, the solving v by dividing y/(2\*u).
 
 This speeds up calculations considerably.  Whereas before, you'd be performing 3 square roots (one of which is used to find the absolute value), this way, you only need 2 square roots, albeit at the cost of one additional division.
 
@@ -75,15 +75,15 @@ Suppose you want to compute √(-1E17+0.01i)
 
 Using the given algorithm, we'd get an absolute value of about 1.0000000000000000000...0005E17.  More precisely, we'd get a value of about 1E17+5E-22.  Under the double floating point system, that will only register as 1E17.
 
-Using the algorithm, we in theory get a real part of √((1E17+5E-22+(-1E17))/2) = √(5E-22/2) = 1.58113883E-11.  Using the division formula, we get an imaginary part of 1E17/(2*1.58113883E-11) = 3.16227766E27.  And, thus, we'd get our correct solution of 1.581133883E-11+3.16227766E27*i.
+Using the algorithm, we in theory get a real part of √((1E17+5E-22+(-1E17))/2) = √(5E-22/2) = 1.58113883E-11.  Using the division formula, we get an imaginary part of 1E17/(2\*1.58113883E-11) = 3.16227766E27.  And, thus, we'd get our correct solution of 1.581133883E-11+3.16227766E27\*i.
 
-Of course, that's not what the computer actually does.  Like I said, the absolute value will only be stored as 1E17.  The real part will be computed as √((1E17+(-1E17))/2) = 0, and the imaginary part will be computed as 1E17/(2*0) = ∞.  And we get an incorrect answer of 0+∞i.
+Of course, that's not what the computer actually does.  Like I said, the absolute value will only be stored as 1E17.  The real part will be computed as √((1E17+(-1E17))/2) = 0, and the imaginary part will be computed as 1E17/(2\*0) = ∞.  And we get an incorrect answer of 0+∞i.
 
 How do we solve this?  Well, for starters, we have to address that this can only ever be an issue if the real part is negative.  I'd explain why, but I honestly think it'd be more effective to look back at the calculations and analyze what would happen if the real part was positive.  Remember, the absolute value is always positive!
 
 With that said, there's a simple fix.  Whenever the real part is negative, we ask the computer, "hey, instead of finding u, then solving for v with division, could you compute v, then solve for u with division?".  Watch how that effects our previous example:
-v = sgn(0.01)*√((|-1E17+0.01i|-(-1E17))/2) = 1*√((1E17+1E17)/2) = √(1E17) = 3.16227766E27
-u = y/(2*v) = 0.01/(2*3.16227766E27) = 1.58113883E-11.
+v = sgn(0.01)\*√((|-1E17+0.01i|-(-1E17))/2) = 1\*√((1E17+1E17)/2) = √(1E17) = 3.16227766E27
+u = y/(2\*v) = 0.01/(2\*3.16227766E27) = 1.58113883E-11.
 
 Thus, we get the correct solution of 1.58113883E-11+3.16227766E27i
 
@@ -102,6 +102,6 @@ The square root doesn't have much room for overflow error.  There are very few c
 
 In the case that the input is an overflow, the output can also be expected to overflow.  Admittedly, this library has very, very poor support for special cases involving infinity.  However, for square roots, all the cases are covered.
 √(∞+yi)=∞
-√(-∞+yi)=sgn(y)*∞i
+√(-∞+yi)=sgn(y)\*∞i
 √(x+∞i)=∞+∞i
 √(x-∞i)=∞-∞i
