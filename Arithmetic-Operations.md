@@ -24,7 +24,7 @@ All of these operations, except div and diveq, use very primitive implementation
 
 div and diveq are a bit different, however.  When performing on a Complex and double, the computer must first check if the double's absolute value is less than 2^-1024.  If not, we simply calculate the reciprocal of the double and multiply each component by that reciprocal.  If it *is* less than that, however, the reciprocal is an overflow, and we instead have to divide each component by that double.
 
-When performing on two complexes, the divide operations become even more complicated.  We first have to compute the inverse of the divisor, then multiply that by the dividend.  Computing the reciprocal of the divisor requires utilizing another function known as inv, which will be covered in another article.
+When performing on two complexes, the divide operations become even more complicated.  We first have to compute the inverse of the divisor, then multiply that by the dividend.  Computing the reciprocal of the divisor requires utilizing the [inv function](https://github.com/vmathmachine/Complex-Numbers/wiki/inv).
 
 
 The add, sub, mul, and div functions are also defined within the cpx class.  This external implementation is helpful so that we can subtract a complex from a double, or so that we can take a double divided by a complex.  It's also helpful as it allows us to define add and mul functions with unlimited inputs.  Since addition and multiplication are commutative and associative, the library makes use of varargs to allow for an unlimited input add and mul function, so the user doesn't have to chain together a long series of muls and adds.
