@@ -4,6 +4,7 @@ All of the functions and constants are public and static, as there is no need to
 
 All functions will be listed as
 >What_It_Returns Name_Of_Function([input parameter(s)])
+
 All constants will be listed as
 >Type Name
 
