@@ -262,7 +262,7 @@ Multiplies the prefix by -i and returns it
 
 **double absq()**
 
-Returns the absolute square, equal to the square of the absolute value.  Or, simply, re*re+im*im
+Returns the absolute square, equal to the square of the absolute value.  Or, simply, re\*re+im\*im
 
 **double abs()**
 
@@ -283,7 +283,7 @@ Returns the reciprocal of the prefix, equivalent to the conjugate divided by the
 
 **Complex sq()**
 
-Returns the square of the prefix.  More specifically, it returns new Complex((re+im)*(re-im), 2*re*im).  The way the real part is implemented is important as it saves on multiplications as well as helps avoid roundoff errors.
+Returns the square of the prefix.  More specifically, it returns new Complex((re+im)\*(re-im), 2\*re\*im).  The way the real part is implemented is important as it saves on multiplications as well as helps avoid roundoff errors.
 
 **Complex cub()**
 
