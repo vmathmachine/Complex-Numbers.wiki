@@ -186,7 +186,7 @@ Returns the secant, cosecant, cotangent, hyperbolic secant, hyperbolic cosecant,
 
 ## Inverse Trigonometry:
 
-Implementation details for these will be found on the page on Inverse Trigonometric Functions (once it's up).  It should be noted that each inverse trig function technically has infinitely many solutions, and these functions will only return the principal solutions.
+Implementation details for these can be found on the page on [Inverse Trigonometric Functions](https://github.com/vmathmachine/Complex-Numbers/wiki/Inverse-Trig-&-Hyp-Functions).  It should be noted that each inverse trig function technically has infinitely many solutions, and these functions will only return the principal solutions.
 
 **Complex acosh(Complex z)**
 
