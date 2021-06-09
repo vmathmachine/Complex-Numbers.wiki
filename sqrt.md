@@ -22,13 +22,13 @@ For the sake of simplicity, mathematicians have defined something called the "pr
 
 √(4) = 2
 
-When dealing with complex numbers, there technically isn't one preferred convention, but the most common one to go by (as well as the one this library is designed under) is to choose whichever of the two has a positive real part.
+When dealing with complex numbers, some authors go by different conventions.  However, by far the most common one to go by (as well as the one this library is designed under) is to choose whichever of the two has a positive real part.
 
 √(2i) = 1+i
 
 √(3+4i) = 2+i
 
-In the special case that our input is negative, both square roots will be imaginary and have 0 as their real part. In this circumstance, it is most common to pick whichever one has a positive imaginary part and assign that as the principal square root.
+In the special case that our input is negative, both square roots will be imaginary and have 0 as their real part. In this circumstance, the most common convention is to pick whichever one has a positive imaginary part and assign that as the principal square root.
 
 √(-1) = i
 
