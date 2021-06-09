@@ -143,8 +143,8 @@ Returns Complex a to the power of Complex b.
 
 ## Trigonometry:
 
-Both the cosh, sinh, and tanh functions are implemented in such a way that the Math.exp function is called on only once.
-Implementation details will be available on the Page on Trig & Hyp Functions (Once it's up).
+Both the cosh, sinh, and tanh functions are implemented in such a way that the `Math.exp` function is called on only once.
+Implementation details for trigonometric and hyperbolic functions are available [here](https://github.com/vmathmachine/Complex-Numbers/wiki/Trig-&-Hyp-Functions).
 
 **Complex cosh(Complex z)**
 
