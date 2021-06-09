@@ -1,4 +1,4 @@
-(The inverse trig functions page has yet to be implemented.  If that's what you were looking for, please check back later.)
+_If you were looking for the inverse trigonometric/hyperbolic functions, please click [here](https://github.com/vmathmachine/Complex-Numbers/wiki/Inverse-Trig-&-Hyp-Functions)._
 
 The 6 main trigonometric and 6 main hyperbolic functions are all implemented in this library.
 They're all public, static functions and are defined in the Cpx class.
