@@ -165,7 +165,9 @@ It should be noted that if each square root was replaced with the negative squar
 Since cosine, sine, and tangent can be defined in terms of the hyperbolic functions, that also gives us an easy way to define the inverse trig functions.  If you plug it all in, you get
 
 **acos(x) = -i\*ln(x+√(x²-1))**
+
 **asin(x) = -i\*ln(xi+√(1-x²))**
+
 **atan(x) = -i\*ln((1+xi)/(1-xi))/2**
 
 Which should make sense, if you think about what's actually happening here.  The first two equations just boil down to assembling Euler's identity e^(Θi) = cos(Θ)+sin(Θ)i, then taking the natural log and dividing by i.  The second one assembles Euler's identity (but multiplied by the secant), then divides by another instance of Euler's identity (still multiplied by the secant, but this time conjugated).  What we get is e^(Θi)/e^(-Θi) = e^(2Θi).  We then take the log, divide by i, split it in half, and voila.
@@ -183,15 +185,27 @@ So, I already mentioned that once you have a single solution to these functions,
 Note that N, from henceforth, will represent any real integer.
 
 acos(x):  ±acos(x)+2Nπ
+
 asin(x):  asin(x)+2Nπ,  -asin(x)+(2N+1)π
+
 atan(x):  atan(x)+Nπ
+
 asec(x):  ±asec(x)+2Nπ
+
 acsc(x):  acsc(x)+2Nπ,  -acsc(x)+(2N+1)π
+
 acot(x):  acot(x)+Nπ
 
+
+
 acosh(x):  ±acosh(x)+2Nπi
+
 asinh(x):  asinh(x)+2Nπi,  -asinh(x)+(2N+1)πi
+
 atanh(x):  atanh(x)+Nπi
+
 asech(x):  ±asech(x)+2Nπi
+
 acsch(x):  acsch(x)+2Nπi,  -acsch(x)+(2N+1)πi
+
 acoth(x):  acoth(x)+Nπi
