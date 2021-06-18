@@ -317,7 +317,7 @@ Raises the prefix to an integer power.  It does this by use of [exponentiation b
 
 **Complex pow(double a)**
 
-Raises the prefix to the power of a real double.  If a is an integer between -2^31 and 2^31-1, the function will convert a to an int and compute pow(int a).  Otherwise, if the prefix is solely real, it'll perform the double floating point Math.pow function on the real part and return that.  If none of those conditions are met, it does things the old fashioned way:  It converts to polar, raises the magnitude to the power of a, multiplies the argument by a, then converts back to rectangular.
+Raises the prefix to the power of a real double.  If a is an integer between -2^31 and 2^31-1, the function will convert a to an int and compute pow(int a).  Otherwise, if the prefix is solely real, it'll perform the double floating point `Math.pow` function on the real part and return that.  If none of those conditions are met, it does things the old fashioned way:  It converts to polar, raises the magnitude to the power of a, multiplies the argument by a, then converts back to rectangular.
 
 **Complex pow(Complex a)**
 
