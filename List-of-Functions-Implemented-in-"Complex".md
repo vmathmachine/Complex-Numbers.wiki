@@ -249,11 +249,11 @@ Negates and returns the prefix
 
 Conjugates and returns the prefix
 
-**Complex mulIeq()**
+**Complex muleqI()**
 
 Multiplies the prefix by +i and returns it
 
-**Complex divIeq()**
+**Complex diveqI()**
 
 Multiplies the prefix by -i and returns it
 
