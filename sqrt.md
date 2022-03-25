@@ -57,19 +57,31 @@ r^k * e^(k*Θi)
 
 Thus, if we wanted to take the square root of x+yi, we would first convert to polar, raise that to the power of 0.5, and convert back to rectangular
 
-x+yi = √(x²+y²) * e^(atan2(y,x)\*i)
+x+yi = √(x²+y²) \* e^(atan2(y,x)\*i)
 
-√(x+yi) = (x²+y²)^(1/4) * e^(atan2(y,x)/2 * i)
+√(x+yi) = (x²+y²)^(1/4) \* e^(atan2(y,x)/2 * i)
 
 Convert back to rectangular:
 
-(x²+y²)^(1/4) * (cos(atan2(y,x)/2) + i\*sin(atan2(y,x)/2))
+(x²+y²)^(1/4) \* (cos(atan2(y,x)/2) + i\*sin(atan2(y,x)/2))
 
-Thanks to our half angle formulas, we get
+According to tangent half-angle formulas,
 
-cos(atan2(y,x)/2) = cos(sgn(y)\*acos(x/√(x²+y²))/2) = √(( x/√(x²+y²) + 1)/2) = √((√(x²+y²+x))/2) / (x²+y²)^0.25
+cos(θ/2) = √((1+cos(θ))/2)
 
-sin(atan2(y,x)/2) = sin(sgn(y)\*acos(x/√(x²+y²))/2) = sgn(y) \* √(( 1 - x/√(x²+y²) )/2) = sgn(y) \* √((√(x²+y²)-x)/2) / (x²+y²)^0.25
+sin(θ/2) = sgn(sin(θ))\*√((1-cos(θ))/2)
+
+And since
+
+cos(atan2(y,x)) = x/√(x²+y²)
+
+sin(atan2(y,x)) = y/√(x²+y²)
+
+that means:
+
+cos(atan2(y,x)/2) = √(( x/√(x²+y²) + 1)/2) = √((√(x²+y²+x))/2) / (x²+y²)^0.25
+
+sin(atan2(y,x)/2) = sgn(y/√(x²+y²)) \* √(( 1 - x/√(x²+y²) )/2) = sgn(y) \* √((√(x²+y²)-x)/2) / (x²+y²)^0.25
 
 (Where sgn returns 1 if the input is positive, -1 if the input is negative.  While sgn(0) is technically 0, for the sake of this calculation, as well as the convention that √(-1) = +i, it's best to assume here that sgn(0)=1)
 
