@@ -172,7 +172,7 @@ Since cosine, sine, and tangent can be defined in terms of the hyperbolic functi
 
 **atan(x) = -i\*ln((1+xi)/(1-xi))/2**
 
-Which should make sense, if you think about what's actually happening here.  The first two equations just boil down to assembling Euler's identity e^(Θi) = cos(Θ)+sin(Θ)i, then taking the natural log and dividing by i.  The second one assembles Euler's identity (but multiplied by the secant), then divides by another instance of Euler's identity (still multiplied by the secant, but this time conjugated).  What we get is e^(Θi)/e^(-Θi) = e^(2Θi).  We then take the log, divide by i, split it in half, and voila.
+Which should make sense, if you think about what's actually happening here.  The first two equations just boil down to assembling Euler's identity e^(Θi) = cos(Θ)+sin(Θ)i, then taking the natural log and dividing by i.  The third one assembles Euler's identity (but multiplied by the secant), then divides by another instance of Euler's identity (still multiplied by the secant, but this time conjugated).  What we get is e^(Θi)/e^(-Θi) = e^(2Θi).  We then take the log, divide by i, split it in half, and voila.
 
 It's also common to see the atan written as
 
