@@ -297,7 +297,7 @@ Returns the principle square root of the prefix.  Implementation details as well
 
 **Complex cbrt()**
 
-Returns the principle cube root of the prefix.  Except when the prefix is a negative real number, then it returns the negative real cube root.  Unlike with the square root, Casus Irreducibilis prevents us from representing angle trisection in terms of arithmetic operations, radicals, and real numbers.  Thus, the only way to implement the cube root of a complex number is to convert to polar, cube root the magnitude and divide the angle by 3, then convert back to rectangular and return the result.  (Technically, it would be mathematically easier to use numerical methods to solve the cube root, but that would only be advantageous if implemented in a lower level language.  Since trigonometry and powers are built into the ALU, this ends up being faster in java due to there being less overhead).
+Returns the principle cube root of the prefix.  Except when the prefix is a negative real number, then it returns the negative real cube root.  Unlike with the square root, Casus Irreducibilis prevents us from representing angle trisection in terms of arithmetic operations, radicals, and real numbers.  Thus, the only way to implement the cube root of a complex number is to convert to polar, cube root the magnitude and divide the angle by 3, then convert back to rectangular and return the result.  (Technically, it would be mathematically easier to use numerical methods to solve the cube root, but that would only be advantageous if implemented in a lower level language.  Since trigonometry and powers are built into the ALU (Arithmetic Logic Unit) of all modern computers, this ends up being faster in java due to there being less overhead).
 
 ***
 
