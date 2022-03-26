@@ -177,3 +177,9 @@ The function that officially drags me into one of those silly, petty arguments o
 Make the calculation of div and diveq indistinguishable
 
 Even though it was useful for me, personally, to define sgn(0) = 1, I should recognize and respect the fact that sgn(0) is, officially, 0.  As such, I should make all the appropriate changes to my library and its wiki pages to reflect that, while still maintaining algorithmic integrity.  Just to note, csgn(0) will still be 1.
+
+
+
+# How to submit this library:
+
+https://discourse.processing.org/t/submit-library-to-processing-contributed-libraries/34105
