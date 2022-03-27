@@ -185,3 +185,5 @@ Even though it was useful for me, personally, to define sgn(0) = 1, I should rec
 # How to submit this library:
 
 https://discourse.processing.org/t/submit-library-to-processing-contributed-libraries/34105
+
+https://discourse.processing.org/u/prisonerjohn/summary
