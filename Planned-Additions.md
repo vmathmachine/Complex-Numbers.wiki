@@ -24,7 +24,7 @@ sets equal to 0+yi
 
 returns true if o is a Complex of the same value, false otherwise.  Just for completeness.
 
-**hashCode()**
+**int hashCode()**
 
 I don't know if I implemented this already, but if not, I will.  I guess I'll just use an implementation similar to the one used for PVectors.
 
