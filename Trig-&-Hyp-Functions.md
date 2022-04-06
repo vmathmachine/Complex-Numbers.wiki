@@ -1,7 +1,11 @@
 _If you were looking for the inverse trigonometric/hyperbolic functions, please click [here](https://github.com/vmathmachine/Complex-Numbers/wiki/Inverse-Trig-&-Hyp-Functions)._
 
+Please note, this article is out of date.  The trig and hyperbolic functions are now
+calculated via a more direct and less computationally expensive algorithm.
+
 The 6 main trigonometric and 6 main hyperbolic functions are all implemented in this library.
-They're all public, static functions and are defined in the Cpx class.
+They're all public methods in the Complex class which do not alter their instance.  They each also have a
+corresponding static method in the Cpx class, where the argument is in the parentheses rather than before the period.
 
 Cosine, Sine, and Tangent (cos, sin, and tan) are all defined through their hyperbolic equivalents: cosh, sinh, and tanh.
 
