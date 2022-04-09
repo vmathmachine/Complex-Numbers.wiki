@@ -9,6 +9,12 @@ When a function is called in the form:
 
 That Complex_Number will henceforth be referred to as the instance.
 
+Also, just so we're covering all grounds, I might as well list the fields:
+
+## Fields:
+
+**double re** the real part of this instance
+**double im** the imaginary part of this instance
 
 ## Constructors:
 
