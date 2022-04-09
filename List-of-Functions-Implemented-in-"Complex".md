@@ -14,6 +14,7 @@ Also, just so we're covering all grounds, I might as well list the fields:
 ## Fields:
 
 **double re** the real part of this instance
+
 **double im** the imaginary part of this instance
 
 ## Constructors:
