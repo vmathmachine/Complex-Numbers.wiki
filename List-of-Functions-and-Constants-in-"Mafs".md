@@ -24,20 +24,30 @@ The natural exponential base and the only number such that the graph e^x slopes 
 π/2, 1.57079632679...
 The angle between two perpendicular objects when expressed in radians.  Really just an extension of Processing's HALF_PI, but for doubles.
 
+**double ROOT2**
+
+The square root of 2, 1.414213562373...
+Also known as Pythagoras's constant, it is a frequently used mathematical constant.
+
 **double ROOTPI2**
 
 √(π)/2, 0.886226925453...
-Useful for computing the error function (which measures the area of the bell curve)...which I didn't implement in this library...
+Useful for computing the error function (which measures the area of the bell curve)...which I didn't implement in this library yet...
 
 **double log2**
 
 ln(2), 0.69314718056...
 Useful for avoiding overflow errors in anything exponential related (such as the cosh and sinh functions).
 
+**double logPI**
+
+ln(π), 1.144729885849...
+Useful in several applications, such as computing the Stirling approximation for the log gamma function.
+
 **double Mascheroni**
 
 The Euler-Mascheroni Constant, γ, 0.57721566490153286...
-Useful for the digamma function and other special functions...which I didn't implement in this library...
+Useful for the digamma function and other special functions.
 
 ## Functions:
 
@@ -53,12 +63,37 @@ Takes a string, copies it, removes all the characters between chop1 and chop2, t
 
 Converts a double into a String, but does so in a way such that it's human readable.  It shows 12 digits of precision after the decimal point (but still omits trailing zeros and unnecessary decimal points), but also converts to scientific notation when the orders of magnitude reach 1E10 or more, or when they reach 1E-4 or less.  It also just displays 0 when the input is 0, and undefined when the input is NaN.
 
+**long factorial(int n)**
+
+Computes the factorial of an integer, represented as a 64-bit long integer.  If the answer is infinite or overflow, it'll just return 2^63-1.  Otherwise, we simply perform repeated multiplication 2*3*4*...*n.
+
 **double dPow(double d, int a)**
 
 Raises the double d to an integer power a.  It does this by use of [exponentiation by squaring](https://en.wikipedia.org/wiki/Exponentiation_by_squaring), a clever idea that allows us to compute integer exponents through repeated multiplication and squaring.  It should be noted that it is technically even more efficient to do this through the 2^k-ary method, which I am too stupid to understand.
 
 **int sgn(double d)**
 
-Returns the [sign](https://en.wikipedia.org/wiki/Sign_function) of double d, equivalent to d/|d|.
-(unless d is 0, then it returns 1.  Even though sgn(0) is, by convention, 0, it was more useful for me when implementing this to have sgn(0) be 1)
-In other words, it returns 1 if d>=0 and -1 if d<0.
+Returns the [sign](https://en.wikipedia.org/wiki/Sign_function) of double d, equivalent to d/|d| (unless d is 0, then the answer is 0).
+
+**int csgn(double d)**
+
+Returns the complex signum of double d.  Since the input is real, though, this calculation just boils down to d>=0 ? 1 : -1
+
+**double modPos(double d1, double d2)**
+
+A variation of the modulo where the output is pretty much never negative.  (There's a slight exception to that rule, but it's logical and will be explained later).  The modulo % operation in java does what is known as truncated division where the output is negative if the dividend is negative, and positive if the dividend is positive.  Unfortunately, I myself have never, ever, ever, ever, ever run into a situation where this definition was preferable.  So, I created this function to return the more desirable (for me anyway) version of the modulo, whereby the remainder is always between 0 and d2 (range = [0,d2)).  I just find it to be more consistent this way.
+
+However, as I mentioned, there is a slight caveat.  While modulo operations rarely ever have a negative divisor, in the rare case they do, it's preferable for the output to be negative.  In other words, it's preferable for the output to still be between 0 and d2, although now the range is (d2,0].  However, despite this caveat, this is a rare scenario, and thus I still stuck with the name modPos, because it's almost always positive.
+
+
+**double sin(double d)**
+
+**double cos(double d)**
+
+**double tan(double d)**
+
+Variations of the built-in `Math.sin`, `Math.cos`, and `Math.tan` functions.  They basically do the exact same thing as those functions, but first, they perform a test: If the input is a multiple of π, sin and tan return 0.  If the input is an odd multiple of π/2, cos returns 0 and tan returns ∞.
+
+You see, if you try computing `Math.sin(Math.PI)`, you won't get 0 like you'd expect.  You'll get 1.224647E-16.  Technically, it's not the computer that's wrong.  It's the input that's wrong.  Because `Math.PI` is not (nor could it ever be) exactly equal to π, the sine function is basically returning the sine of that number that's slightly different than π. (TO BE CONTINUED, I HAVE SOMEWHERE TO BE).
+
+Technically speaking, this correction makes these functions slightly less correct.  Because IEEE doubles (or any finite precision floating point format for that matter) cannot capture all ∞ digits of π, that means when you input `Math.PI` into the sine function, you're actually inputting π minus some very small number, and as such, the output will be the sine of that very small number.  The same logic applies to all the other trig functions: they're not inaccurate because they're wrong, they're inaccurate because the input is inaccurate.  However, despite this fact, it can still be an inconvenience sometimes.
