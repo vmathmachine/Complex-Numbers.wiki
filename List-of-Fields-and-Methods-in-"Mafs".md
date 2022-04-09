@@ -1,14 +1,14 @@
 Mafs (as in Maths, but spelled wrong to reduce the chance of duplicate classes) is a class full of basic math functions essential for the functionality of the Complex class.  Listed below is a list of functions and constants defined in Mafs.
 
-All of the functions and constants are public and static, as there is no need to hide them from the user or to declare an instance of Mafs.
+All of the methods and fields are public and static, as there is no need to hide them from the user or to declare an instance of Mafs.
 
-All functions will be listed as
+All methods will be listed as
 >What_It_Returns Name_Of_Function([input parameter(s)])
 
-All constants will be listed as
+All fields will be listed as
 >Type Name
 
-## Constants:
+## Fields:
 
 **double inf**
 
@@ -49,7 +49,7 @@ Useful in several applications, such as computing the Stirling approximation for
 The Euler-Mascheroni Constant, γ, 0.57721566490153286...
 Useful for the digamma function and other special functions.
 
-## Functions:
+## Methods:
 
 **Double Double(String string)**
 
