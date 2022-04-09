@@ -1,4 +1,4 @@
-This is a list of all functions implemented in the class Cpx.  All of them are public and static, since there's no reason to hide any of them from the user, and since there's no reason whatsoever to declare an instance of Cpx.
+This is a list of all functions implemented in the class Cpx.  Most of them are public, and all of them are static, since there's no reason to hide any of them from the user, and since there's no reason whatsoever to declare an instance of Cpx.  If a method is private, it will be specified as such.
 
 All functions will be listed as
 
@@ -15,6 +15,14 @@ Returns a new instance of the complex number 0+0i.  Effectively just new Complex
 
 Returns a new instance of the complex number 1+0i.  Effectively just new Complex(1);
 
+**Complex mOne()**
+
+Returns a new instance of the complex number -1+0i.  Effectively just new Complex(-1);
+
+**Complex two()**
+
+Returns a new instance of the complex number 2+0i.  Effectively just new Complex(2);
+
 **Complex Complex(double d)**
 
 Casts that double to a complex number.  Effectively just new Complex(d);
@@ -22,6 +30,14 @@ Casts that double to a complex number.  Effectively just new Complex(d);
 **Complex iTimes(double d)**
 
 Creates a new instance of the complex number 0+di.  Effectively just new Complex (0,d);
+
+**Complex Complex(String s)**
+
+Constructs a Complex number given the input string, assuming the input string can be read as a valid complex number.  If not, it returns NaN+0i.
+
+**Complex polar(double r, double ang)**
+
+Constructs a complex number given the coordinates in polar notation.
 
 **String str(Complex z)**
 
@@ -31,11 +47,11 @@ Casts z to a string.  It probably doesn't belong in this group, but that's the w
 
 **double re(Complex z)**
 
-Returns the real part.  Since the real part is a public member that is easy to access, this function is worthless, and only exists for the sake of completeness.
+Returns the real part by value.
 
 **double im(Complex z)**
 
-Returns the imaginary part.  Since the imaginary part is a public member that is easy to access, this function is worthless, and only exists for the sake of completeness.
+Returns the imaginary part by value.
 
 **double absq(Complex z)**
 Returns the absolute square.
@@ -97,9 +113,13 @@ Returns a\*b\*c.
 
 **Complex add(Complex a, Complex b, Complex... c)**
 
+**Complex add(double a, Complex b, Complex... c)**
+
 Returns the sum between a, b, and all the varargs in c.
 
 **Complex mul(Complex a, Complex b, Complex... c)**
+
+**Complex mul(double a, Complex b, Complex... c)**
 
 Returns the product between a, b, and all the varargs in c.
 
@@ -141,9 +161,21 @@ Returns Complex a to the power of real double b.
 
 Returns Complex a to the power of Complex b.
 
+**int logOffset(Complex... z)**
+
+Looks at the varargs in z, computes the difference between the sum of the logs of all varargs and the log of the product of all the varargs.  It then divides this difference by 2πi and returns the result (which is always an integer).  It computes this without using any logarithms, instead making a call to the recursive method `recursiveLogOffset` (which is private).
+
+**Complex logSum(Complex... z)**
+
+Looks at the varargs in z, returns the sum of their logarithms.  It computes this only using one logarithm (2 max, but that'll be changed soon).  It does so by first finding the product of the inputs, then adding 2πi times the logoffset, and along the way, performing some adjustments for overflow and underflow cases.
+
+**private int recursiveLogOffset(Wrapper change, Complex prod, ArrayList<Complex> z)**
+
+This function returns the log offset for the input arraylist z.  But, it also sets prod equal to the product of those inputs, and sets wrapper (a wrapper class for ints) equal to the number of times we've overflowed minus the number of times we've underflowed in computing this product.  Every time we overflow in this recursive calculation, the product divides by 1E300 and the wrapper++'es.  Every time we underflow, the product multiplies by 1E300 and the wrapper--'es.  This function in and of itself acts by performing the same function on an arraylist with one fewer elements, then performing an algorithm to see the log offset between their product and the missing element, then multiplying that collective product by said missing element.  This method was made private because the information it provides is useless unless interpreted correctly.
+
 ## Trigonometry:
 
-Both the cosh, sinh, and tanh functions are implemented in such a way that the `Math.exp` function is called on only once.
+Both the cosh, sinh, and tanh functions are implemented in such a way that the `Math.exp` function is called at most once.
 Implementation details for trigonometric and hyperbolic functions are available [here](https://github.com/vmathmachine/Complex-Numbers/wiki/Trig-&-Hyp-Functions).
 
 **Complex cosh(Complex z)**
