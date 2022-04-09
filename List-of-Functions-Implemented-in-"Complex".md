@@ -30,12 +30,21 @@ Returns instance of x+0i
 Returns instance of x+yi
 
 
+
+**Complex compCheck(double x, double y)**
+
+(Pseudo-constructor) Constructs complex number x+yi, then performs a check on it to differentiate NaNs from Infinities.
+
+
 ## Basic Functions:
 
+**Complex clone()**
+
+Returns a deep copy of the instance.  That is, it creates a new instance of Complex that has identical real and imaginary parts, but a different reference ID.
 
 **Complex copy()**
 
-Returns a deep copy of the instance.  That is, it creates a new instance of Complex that has identical real and imaginary parts, but a different hash code and reference ID.
+Returns a deep copy of the instance.  That is, it creates a new instance of Complex that has identical real and imaginary parts, but a different reference ID.
 
 ***
 
@@ -46,6 +55,37 @@ Sets the real and imaginary parts equal to x and y, respectively, without changi
 **void set(Complex z)**
 
 Sets the real and imaginary parts equal to z.re and z.im, respectively, without changing the local reference.
+
+**void set(double x)**
+
+Sets equal to x+0i without changing the local reference.
+
+**void setI(double y)**
+
+Sets equal to 0+yi without changing the local reference.
+
+**void setCheck(double x, double y)**
+
+Sets equal to x+yi, then performs a check on it to differentiate NaNs from Infinities.
+
+**void setPolar(double r, double ang)**
+
+Sets the coordinates in polar notation.
+
+**void setRe(double x)**
+
+Sets the real part without changing the imaginary part.
+
+**void setIm(double y)**
+
+Sets the imaginary part without changing the real part.
+
+**void setAbs(double r)**
+
+Sets the absolute value without changing the argument.  If r is negative, it'll set the absolute value to |r|, then negate it.  So it's not idempotent.
+
+**void setArg(double a)**
+Sets the polar argument without changing the absolute value.
 
 ***
 
@@ -65,16 +105,32 @@ Tests if the instance is numerically equivalent to x+0i.  Returns true if they e
 
 Tests if they instance is numerically equivalent to 0+yi.  Returns true if they equal, false if they don't.
 
+**boolean equalsPolar(double r, double ang)**
+
+Tests if its polar coordinates are equal to the inputted ones.  Returns true if they equal, false if they don't.
+
+**boolean equals(Object o)**
+
+Returns true if the object is complex and numerically equivalent to the instance, false otherwise.
+
+**int hashCode()**
+
+Returns the hash code.  Computed by finding the bits of `re` and `im`, using them to generate 4 32-bit ints, then doing some math stuff to those values to generate a hash value.
+
+**void validate()**
+
+Performs a check to differentiate NaNs from Infinities.
+
 
 ## Number Classification:
-
-**boolean isNaN()**
-
-Tests if the instance is NaN.  More specifically, it returns true if the real or imaginary part is NaN, and false otherwise.
 
 **boolean isInf()**
 
 Tests if the instance is infinite.  More specifically, it returns true if (re==∞ || re==-∞ || im==∞ || im==-∞), and false otherwise.
+
+**boolean isNaN()**
+
+Tests if the instance is NaN.  More specifically, it returns true if the real or imaginary part is NaN, and false otherwise.
 
 **boolean isReal()**
 
@@ -105,6 +161,10 @@ Returns the instance written as a String.  When the imaginary part is infinite, 
 
 There's also an extra rule to consider.  If one of the components is significantly smaller than the other, and also less than 1E-12, it is not included.  This is to avoid undesirable roundoff error.  This was originally implemented with the applications to a calculator in mind.  Plans to make the toString() more customizable to the user's need are in development.
 
+**String polarString()**
+
+Returns the instance written as a string, but in polar notation.
+
 
 ## Obscure Yet Really Useful Functions:
 
@@ -125,27 +185,35 @@ Returns the instance divided by the square root of its square.  (Except when the
 
 ***
 
-**Complex mulsgn(double a)**
+**Complex mulcsgn(double a)**
 
-Creates a new instance of the instance, then either negates that instance if a is negative, or keeps it the same if a is positive.  It is just slightly faster than instance.mul(sgn(a)), since copying/negating are less expensive than flat out multiplication.  (The function returns the new instance.)
+Creates a new instance of the instance, then either negates that instance if a is negative, or keeps it the same if a is positive.  It is just slightly faster than instance.mul(csgn(a)), since copying/negating are less expensive than flat out multiplication.  (The function returns the new instance.)
 
-**Complex muleqsgn(double a)**
+**Complex muleqcsgn(double a)**
 
 Negates the instance if a is negative, does nothing if a is positive.  Returns the instance.  (Note that the function acts on the instance; if a is negative, the instance's re and im components will be changed).
 
-**Complex mulsgn(Complex z)**
+**Complex mulcsgn(Complex z)**
 
-Does the same thing as mulsgn(double), but instead of looking at the sign of a double, it looks at the csgn of the Complex parameter.  Just like last time, the instance is unaffected.
+Does the same thing as mulcsgn(double), but instead of looking at the sign of a double, it looks at the csgn of the Complex parameter.  Just like last time, the instance is unaffected.
 
-**Complex muleqsgn(Complex z)**
+**Complex muleqcsgn(Complex z)**
 
-Does the same thing as muleqsgn(double), but instead of looking at the sign of a double, it looks at the csgn of the Complex parameter.  Just like last time, the instance is affected.
+Does the same thing as muleqcsgn(double), but instead of looking at the sign of a double, it looks at the csgn of the Complex parameter.  Just like last time, the instance is affected.
 
 ***
 
 **Complex abs2()**
 
 (Not an official math function) Returns a copy of the instance if isRoot() is true, returns a negated copy if isRoot() is false.  In other words, it returns √(instance²).
+
+**Complex rotate(double ang)**
+
+Returns another instance equal to this one, but rotated by `ang` radians counterclockwise.
+
+**Complex rotateEq(double ang)**
+
+Rotates this instance by `ang` radians counterclockwise, then returns said instance.
 
 
 ## Basic Arithmetic:
@@ -367,3 +435,88 @@ Admittedly, I don't use this very often.
 **Complex mod_v2(Complex a)**
 
 This is an alteration of the modulo, whereby instead of removing the largest integer multiple that *fits* in the instance, you instead subtract whichever integer multiple is closest to the instance (with certain technicalities about when two multiples are equally close).  This is particularly useful in the application of finding the principle logarithm of something.  Since all complex numbers have infinitely many natural logs, each a distance 2πi away from each other, performing this operation on an unreduced logarithm, with a set to 2πi, will convert it into a principle logarithm, who's imaginary part falls within the range (-π,π].  It should be noted that this functions noticeably different from the traditional modulo, when performed on two real numbers.  For instance, 4 MOD 3 is still 1, but 5 MOD 3 is now -1, and 4.49 MOD 3 is still 1.49, but 4.51 MOD 3 is now -1.49.  Since we subtract the closest integer multiple, that means instead of getting the smallest positive remainder, we now get whichever remainder is closest to 0.
+
+## Trigonometry:
+
+Both the cosh, sinh, and tanh functions are implemented in such a way that the `Math.exp` function is called at most once.
+Implementation details for trigonometric and hyperbolic functions are available [here](https://github.com/vmathmachine/Complex-Numbers/wiki/Trig-&-Hyp-Functions).
+
+**Complex cosh()**
+
+Returns the hyperbolic cosine of the instance.
+
+**Complex sinh()**
+
+Returns the hyperbolic sine of the instance.
+
+**Complex tanh()**
+
+Returns the hyperbolic tangent of the instance.
+
+**Complex cos()**
+
+Returns the cosine.  This is computed by mulI().cosh();
+
+**Complex sin()**
+
+Returns the sine.  This is computed by mulI().sinh().diveqI();
+
+**Complex tan()**
+
+Returns the tangent.  This is computed by mulI().tanh().diveqI();
+
+**Complex sec()**
+
+**Complex csc()**
+
+**Complex cot()**
+
+**Complex sech()**
+
+**Complex csch()**
+
+**Complex coth()**
+
+Returns the secant, cosecant, cotangent, hyperbolic secant, hyperbolic cosecant, and hyperbolic cotangent respectively.  This is done by taking the cos, sin, tan, cosh, sinh, or tanh and then finding the reciprocal.
+
+## Inverse Trigonometry:
+
+Implementation details for these can be found on the page on [Inverse Trigonometric Functions](https://github.com/vmathmachine/Complex-Numbers/wiki/Inverse-Trig-&-Hyp-Functions).  It should be noted that each inverse trig function technically has infinitely many solutions, and these functions will only return the principal solutions.
+
+**Complex acosh()**
+
+Returns the inverse hyperbolic cosine.
+
+**Complex asinh()**
+
+Returns the inverse hyperbolic sine.
+
+**Complex atanh()**
+
+Returns the inverse hyperbolic tangent.
+
+**Complex acos()**
+
+Returns the arc cosine.  Oddly enough, this isn't defined in terms of the acosh function, but is actually officially defined as π/2-asin(z).  Thus, the branch cuts on acosh and the branch cuts on acos are vastly different from one another.
+
+**Complex asin()**
+
+Returns the arc sine.  Defined in terms of the asinh function.
+
+**Complex atan()**
+
+Returns the arc tangent.  Defined in terms of the atanh function.
+
+**Complex asec()**
+
+**Complex acsc()**
+
+**Complex acot()**
+
+**Complex asech()**
+
+**Complex acsch()**
+
+**Complex acoth()**
+
+Return the inverse secant, cosecant, cotangent, hyperbolic secant, hyperbolic cosecant, and hyperbolic cotangent respectively.  All of them are defined as the inverse cosine, sine, tangent, hyperbolic cosine, hyperbolic sine, and hyperbolic tangent of 1/z, respectively.
