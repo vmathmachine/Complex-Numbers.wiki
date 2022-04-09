@@ -7,7 +7,7 @@ When a function is called in the form:
 
 > Complex_Number.function([parameters])
 
-That Complex_Number will henceforth be referred to as the prefix.
+That Complex_Number will henceforth be referred to as the instance.
 
 
 ## Constructors:
@@ -28,69 +28,73 @@ Returns instance of x+yi
 
 **Complex copy()**
 
-Returns a deep copy of the prefix.  That is, it creates a new instance of Complex that has identical real and imaginary parts, but a different hash code and reference ID.
+Returns a deep copy of the instance.  That is, it creates a new instance of Complex that has identical real and imaginary parts, but a different hash code and reference ID.
 
 ***
 
 **void set(double x, double y)**
 
-Sets the real and imaginary parts equal to x and y, respectively, without changing the reference or hash code.
+Sets the real and imaginary parts equal to x and y, respectively, without changing the local reference.
 
 **void set(Complex z)**
 
-Sets the real and imaginary parts equal to z.re and z.im, respectively, without changing the reference or hash code.
+Sets the real and imaginary parts equal to z.re and z.im, respectively, without changing the local reference.
 
 ***
 
 **boolean equals(Complex z)**
 
-Tests if the prefix is *numerically* equivalent to the Complex z.  That is, it checks if re==z.re && im==z.im.  Returns true if they equal, false if they don't.
+Tests if the instance is *numerically* equivalent to the Complex z.  That is, it checks if re==z.re && im==z.im (or if they're both NaN).  Returns true if they equal, false if they don't.
 
 **boolean equals(double x, double y)**
 
-Tests if the prefix is *numerically* equivalent to x+yi.  Returns true if they equal, false if they don't.
+Tests if the instance is *numerically* equivalent to x+yi.  Returns true if they equal, false if they don't.
 
 **boolean equals(double x)**
 
-Tests if the prefix is numerically equivalent to x+0i.  Returns true if they equal, false if they don't.
+Tests if the instance is numerically equivalent to x+0i.  Returns true if they equal, false if they don't.
 
 **boolean equalsI(double y)**
 
-Tests if they prefix is numerically equivalent to 0+yi.  Returns true if they equal, false if they don't.
+Tests if they instance is numerically equivalent to 0+yi.  Returns true if they equal, false if they don't.
 
 
 ## Number Classification:
 
+**boolean isNaN()**
+
+Tests if the instance is NaN.  More specifically, it returns true if the real or imaginary part is NaN, and false otherwise.
+
 **boolean isInf()**
 
-Tests if the prefix is infinite.  More specifically, it returns true if (re==∞ || re==-∞ || im==∞ || im==-∞), and false otherwise.
+Tests if the instance is infinite.  More specifically, it returns true if (re==∞ || re==-∞ || im==∞ || im==-∞), and false otherwise.
 
 **boolean isReal()**
 
-Returns whether or not the prefix is a real number.  That is, it returns true iff im==0.
+Returns whether or not the instance is a real number.  That is, it returns true iff im==0.
 
 **boolean isImag()**
 
-Returns whether or not the prefix is an imaginary number.  That is, it returns true iff re==0.
+Returns whether or not the instance is an imaginary number.  That is, it returns true iff re==0.
 
 **boolean isInt()**
 
-Returns whether or not the prefix is an integer.  (A real integer, Gaussian integers don't count).
+Returns whether or not the instance is an integer.  (A real integer, Gaussian integers don't count).
 
 **boolean isWhole()**
 
-Returns whether or not the prefix is a whole number.  Whole numbers are defined as any real, non-negative integer (0 included).
+Returns whether or not the instance is a whole number.  Whole numbers are defined as any real, non-negative integer (0 included).
 
 **boolean isNatural()**
 
-Returns whether or not the prefix is a natural number.  Natural numbers are mathematically defined as any real, positive integer (0 not included).
+Returns whether or not the instance is a natural number.  Natural numbers are mathematically defined as any real, positive integer (0 not included).
 
 
 ## Cast to String:
 
 **String toString()**
 
-Returns the prefix written as a String.  When the imaginary part is infinite, it returns "Complex Overflow".  If the real part overflows, but the imaginary part doesn't, it returns either "Overflow" or "Negative Overflow".  Otherwise, the output is written in the basic real + imaginary i notation.  This implementation, while deceptively simple in appearance, is actually quite complex.  There are a lot of things to consider, lest you end up writing i as 0+1i.
+Returns the instance written as a String.  When the imaginary part is infinite, it returns "Complex Overflow".  If the real part overflows, but the imaginary part doesn't, it returns either "Overflow" or "Negative Overflow".  Otherwise, the output is written in the basic real + imaginary i notation.  This implementation, while deceptively simple in appearance, is actually quite complex.  There are a lot of things to consider, lest you end up writing i as 0+1i.
 
 There's also an extra rule to consider.  If one of the components is significantly smaller than the other, and also less than 1E-12, it is not included.  This is to avoid undesirable roundoff error.  This was originally implemented with the applications to a calculator in mind.  Plans to make the toString() more customizable to the user's need are in development.
 
@@ -99,127 +103,127 @@ There's also an extra rule to consider.  If one of the components is significant
 
 **double lazyabs()**
 
-Returns what I call the "lazy absolute value" of the prefix.  This is not an official mathematical function, but it is still useful nonetheless.  It returns whichever of the two components, re or im, has the largest absolute value.  More specifically, it returns the absolute value of that component; the result is never negative.  The purpose of this is to determine the approximate size of the input without using square roots (as with absolute value) or risking the overflow/underflow limit (as with the absolute square).  It also differs from the absolute square in that it doesn't require multiplications.  It is very useful for scaling a number up or down to a size at which certain operations are easier to perform.
+Returns what I call the "lazy absolute value" of the instance.  This is not an official mathematical function, but it is still useful nonetheless.  It returns whichever of the two components, re or im, has the largest absolute value.  More specifically, it returns the absolute value of that component; the result is never negative.  The purpose of this is to determine the approximate size of the input without using square roots (as with absolute value) or risking the overflow/underflow limit (as with the absolute square).  It also differs from the absolute square in that it doesn't require multiplications.  It is very useful for scaling a number up or down to a size at which certain operations are easier to perform.
 
 ***
 
 **boolean isRoot()**
 
-Returns true if the prefix is the principal square root of something, false otherwise.  This is easy to test, as the principal square root will always either have a positive real part, or a zero real part and a nonnegative imaginary part.  Since all numbers are *a* square root, this test boils down to the simple expression:
+Returns true if the instance is the principal square root of something, false otherwise.  This is easy to test, as the principal square root will always either have a positive real part, or a zero real part and a nonnegative imaginary part.  Since all numbers are *a* square root, this test boils down to the simple expression:
 `re>0 || re==0 && im>=0`
 
 **int csgn()**
 
-Returns the prefix divided by the square root of its square.  (Except when the prefix is 0, then it just returns 1)  Simplified, it returns 1 if isRoot() is true, -1 if isRoot() is false.
+Returns the instance divided by the square root of its square.  (Except when the instance is 0, then it just returns 1)  Simplified, it returns 1 if isRoot() is true, -1 if isRoot() is false.
 
 ***
 
 **Complex mulsgn(double a)**
 
-Creates a new instance of the prefix, then either negates that instance if a is negative, or keeps it the same if a is positive.  It is just slightly faster than prefix.mul(sgn(a)), since copying/negating are less expensive than flat out multiplication.  (The function returns the new instance.)
+Creates a new instance of the instance, then either negates that instance if a is negative, or keeps it the same if a is positive.  It is just slightly faster than instance.mul(sgn(a)), since copying/negating are less expensive than flat out multiplication.  (The function returns the new instance.)
 
 **Complex muleqsgn(double a)**
 
-Negates the prefix if a is negative, does nothing if a is positive.  Returns the prefix.  (Note that the function acts on the prefix; if a is negative, the prefixes re and im components will be changed).
+Negates the instance if a is negative, does nothing if a is positive.  Returns the instance.  (Note that the function acts on the instance; if a is negative, the instance's re and im components will be changed).
 
 **Complex mulsgn(Complex z)**
 
-Does the same thing as mulsgn(double), but instead of looking at the sign of a double, it looks at the csgn of the Complex parameter.  Just like last time, the prefix is unaffected.
+Does the same thing as mulsgn(double), but instead of looking at the sign of a double, it looks at the csgn of the Complex parameter.  Just like last time, the instance is unaffected.
 
 **Complex muleqsgn(Complex z)**
 
-Does the same thing as muleqsgn(double), but instead of looking at the sign of a double, it looks at the csgn of the Complex parameter.  Just like last time, the prefix is affected.
+Does the same thing as muleqsgn(double), but instead of looking at the sign of a double, it looks at the csgn of the Complex parameter.  Just like last time, the instance is affected.
 
 ***
 
 **Complex abs2()**
 
-(Not an official math function) Returns a copy of the prefix if isRoot() is true, returns a negated copy if isRoot() is false.  In other words, it returns √(prefix²).
+(Not an official math function) Returns a copy of the instance if isRoot() is true, returns a negated copy if isRoot() is false.  In other words, it returns √(instance²).
 
 
 ## Basic Arithmetic:
 Note that it might be useful to look at the implementation details to get a sense of how computationally expensive each function is.
-Also note that all functions containing "eq" at the end will change the prefix's re and im components.
+Also note that all functions containing "eq" at the end will change the instance's re and im components.
 
 ***
 
 **Complex add(double a)**
 
-Creates a new instance equal to the prefix plus a+0i.
+Creates a new instance equal to the original instance plus a+0i.
 
 **Complex sub(double a)**
 
-Creates a new instance equal to the prefix minus a+0i.
+Creates a new instance equal to the original instance minus a+0i.
 
 **Complex mul(double a)**
 
-Creates a new instance equal to the prefix times a+0i.
+Creates a new instance equal to the original instance times a+0i.
 
 **Complex div(double a)**
 
-Creates a new instance equal to the prefix divided by a+0i.
+Creates a new instance equal to the original instance divided by a+0i.
 
 **Complex mulI(double a)**
 
-Creates a new instance equal to the prefix times 0+ai.
+Creates a new instance equal to the original instance times 0+ai.
 
 ***
 
 **Complex add(Complex a)**
 
-Creates a new instance equal to the prefix plus a.
+Creates a new instance equal to the original instance plus a.
 
 **Complex sub(Complex a)**
 
-Creates a new instance equal to the prefix minus a.
+Creates a new instance equal to the original instance minus a.
 
 **Complex mul(Complex a)**
 
-Creates a new instance equal to the prefix times a.
+Creates a new instance equal to the original instance times a.
 
 **Complex div(Complex a)**
 
-Creates a new instance equal to the prefix divided by a.
+Creates a new instance equal to the original instance divided by a.
 
 ***
 
 **Complex addeq(Complex a)**
 
-Adds Complex a to the prefix and returns the prefix.
+Adds Complex a to the instance and returns the instance.
 
 **Complex subeq(Complex a)**
 
-Subtracts Complex a from the prefix and returns the prefix.
+Subtracts Complex a from the instance and returns the instance.
 
 **Complex muleq(Complex a)**
 
-Multiplies the prefix by Complex a and returns the prefix.
+Multiplies the instance by Complex a and returns the instance.
 
 **Complex diveq(Complex a)**
 
-Divides the prefix by Complex a and returns the prefix.
+Divides the instance by Complex a and returns the instance.
 
 ***
 
 **Complex muleqI(double a)**
 
-Multiplies the prefix by 0+ai and returns the prefix.
+Multiplies the instance by 0+ai and returns the instance.
 
 **Complex addeq(doublea)**
 
-Adds a+0i to the prefix and returns the prefix.
+Adds a+0i to the instance and returns the instance.
 
 **Complex subeq(double a)**
 
-Subtracts a+0i from the prefix and returns the prefix.
+Subtracts a+0i from the instance and returns the instance.
 
 **Complex muleq(double a)**
 
-Multiplies the prefix by a+0i and returns the prefix.
+Multiplies the instance by a+0i and returns the instance.
 
 **Complex diveq(double a)**
 
-Divides the prefix by a+0i and returns the prefix.
+Divides the instance by a+0i and returns the instance.
 
 ## Negation And Other Simple Operations:
 
@@ -243,19 +247,19 @@ Returns a copy times -i
 
 **Complex negeq()**
 
-Negates and returns the prefix
+Negates and returns the instance
 
 **Complex conjeq()**
 
-Conjugates and returns the prefix
+Conjugates and returns the instance
 
 **Complex muleqI()**
 
-Multiplies the prefix by +i and returns it
+Multiplies the instance by +i and returns it
 
 **Complex diveqI()**
 
-Multiplies the prefix by -i and returns it
+Multiplies the instance by -i and returns it
 
 
 ## Polar Operations:
@@ -277,13 +281,13 @@ Returns the polar argument, equal to the angle counterclockwise from the positiv
 
 **Complex inv()**
 
-Returns the reciprocal of the prefix, equivalent to the conjugate divided by the absolute square.  Implementation details can be found [here](https://github.com/vmathmachine/Complex-Numbers/wiki/inv).
+Returns the reciprocal of the instance, equivalent to the conjugate divided by the absolute square.  Implementation details can be found [here](https://github.com/vmathmachine/Complex-Numbers/wiki/inv).
 
 ***
 
 **Complex sq()**
 
-Returns the square of the prefix.  More specifically, it returns new Complex((re+im)\*(re-im), 2\*re\*im).  The way the real part is implemented is important as it saves on multiplications as well as helps avoid roundoff errors.
+Returns the square of the instance.  More specifically, it returns new Complex((re+im)\*(re-im), 2\*re\*im).  The way the real part is implemented is important as it saves on multiplications as well as helps avoid roundoff errors.
 
 **Complex cub()**
 
@@ -293,35 +297,35 @@ Returns the cube.  Implemented as mul(sq())
 
 **Complex sqrt()**
 
-Returns the principle square root of the prefix.  Implementation details as well as general information about the algorithm used can be found [here](https://github.com/vmathmachine/Complex-Numbers/wiki/sqrt).
+Returns the principle square root of the instance.  Implementation details as well as general information about the algorithm used can be found [here](https://github.com/vmathmachine/Complex-Numbers/wiki/sqrt).
 
 **Complex cbrt()**
 
-Returns the principle cube root of the prefix.  Except when the prefix is a negative real number, then it returns the negative real cube root.  Unlike with the square root, Casus Irreducibilis prevents us from representing angle trisection in terms of arithmetic operations, radicals, and real numbers.  Thus, the only way to implement the cube root of a complex number is to convert to polar, cube root the magnitude and divide the angle by 3, then convert back to rectangular and return the result.  (Technically, it would be mathematically easier to use numerical methods to solve the cube root, but that would only be advantageous if implemented in a lower level language.  Since trigonometry and powers are built into the ALU (Arithmetic Logic Unit) of all modern computers, this ends up being faster in java due to there being less overhead).
+Returns the principle cube root of the instance.  Except when the instance is a negative real number, then it returns the negative real cube root.  Unlike with the square root, Casus Irreducibilis prevents us from representing angle trisection in terms of arithmetic operations, radicals, and real numbers.  Thus, the only way to implement the cube root of a complex number is to convert to polar, cube root the magnitude and divide the angle by 3, then convert back to rectangular and return the result.  (Technically, it would be mathematically easier to use numerical methods to solve the cube root, but that would only be advantageous if implemented in a lower level language.  Since trigonometry and powers are built into the ALU (Arithmetic Logic Unit) of all modern computers, this ends up being faster in java due to there being less overhead).
 
 ***
 
 **Complex exp()**
 
-Returns Euler's number e raised to the power of the prefix.  Due to Euler's identity, this is equal to exp(re)\*(cos(im)+i\*sin(im)).
+Returns Euler's number e raised to the power of the instance.  Due to Euler's identity, this is equal to exp(re)\*(cos(im)+i\*sin(im)).
 
 **Complex ln()**
 
-Returns the natural (base e) logarithm of the prefix.  More specifically, it returns the principle natural logarithm, since there are infinitely many.  Due to Euler's identity, this is equal to ln|prefix| + argument\*i.
+Returns the natural (base e) logarithm of the instance.  More specifically, it returns the principle natural logarithm, since there are infinitely many.  Due to Euler's identity, this is equal to ln|instance| + argument\*i.
 
 ***
 
 **Complex pow(int a)**
 
-Raises the prefix to an integer power.  It does this by use of [exponentiation by squaring](https://en.wikipedia.org/wiki/Exponentiation_by_squaring), a clever idea that allows us to compute integer exponents through repeated multiplication and squaring.  If the prefix is solely real, however, it'll instead perform the double equivalent of this method implemented as dPow, which results in fewer multiplications.  It should be noted that it is technically even more efficient to do this through the 2^k-ary method, which I am too stupid to understand.
+Raises the instance to an integer power.  It does this by use of [exponentiation by squaring](https://en.wikipedia.org/wiki/Exponentiation_by_squaring), a clever idea that allows us to compute integer exponents through repeated multiplication and squaring.  If the instance is solely real, however, it'll instead perform the double equivalent of this method implemented as dPow, which results in fewer multiplications.  It should be noted that it is technically even more efficient to do this through the 2^k-ary method, which I am too stupid to understand.
 
 **Complex pow(double a)**
 
-Raises the prefix to the power of a real double.  If a is an integer between -2^31 and 2^31-1, the function will convert a to an int and compute pow(int a).  Otherwise, if the prefix is solely real, it'll perform the double floating point `Math.pow` function on the real part and return that.  If none of those conditions are met, it does things the old fashioned way:  It converts to polar, raises the magnitude to the power of a, multiplies the argument by a, then converts back to rectangular.
+Raises the instance to the power of a real double.  If a is an integer between -2^31 and 2^31-1, the function will convert a to an int and compute pow(int a).  Otherwise, if the instance is solely real, it'll perform the double floating point `Math.pow` function on the real part and return that.  If none of those conditions are met, it does things the old fashioned way:  It converts to polar, raises the magnitude to the power of a, multiplies the argument by a, then converts back to rectangular.
 
 **Complex pow(Complex a)**
 
-Raises the prefix to the power of Complex number a.  If the prefix is, by some chance Euler's number e, it'll perform the exp function on a.  Otherwise, if a is purely real, it'll perform the function pow(double a).  If none of the above conditions are met, the function will simply take the natural log, multiply by a, then take e to the power of that.  It should be noted that, while the third method is simple, it's also computationally expensive.
+Raises the instance to the power of Complex number a.  If the instance is, by some chance Euler's number e, it'll perform the exp function on a.  Otherwise, if a is purely real, it'll perform the function pow(double a).  If none of the above conditions are met, the function will simply take the natural log, multiply by a, then take e to the power of that.  It should be noted that, while the third method is simple, it's also computationally expensive.
 
 
 ## Rounding and Modulos:
@@ -346,7 +350,7 @@ Returns the real part rounded to the nearest integer.
 
 **Complex mod(Complex a)**
 
-First computes the largest integer multiple of a that can "fit" in the prefix.  Then takes the prefix minus that part and returns the result.
+First computes the largest integer multiple of a that can "fit" in the instance.  Then takes the instance minus that part and returns the result.
 This is essentially a logical extension of the modulo with sign convention:
 
 +%+=+, +%-=-, -%+=+, -%-=-
@@ -355,4 +359,4 @@ Admittedly, I don't use this very often.
 
 **Complex mod_v2(Complex a)**
 
-This is an alteration of the modulo, whereby instead of removing the largest integer multiple that *fits* in the prefix, you instead subtract whichever integer multiple is closest to the prefix (with certain technicalities about when two multiples are equally close).  This is particularly useful in the application of finding the principle logarithm of something.  Since all complex numbers have infinitely many natural logs, each a distance 2πi away from each other, performing this operation on an unreduced logarithm, with a set to 2πi, will convert it into a principle logarithm, who's imaginary part falls within the range (-π,π].  It should be noted that this functions noticeably different from the traditional modulo, when performed on two real numbers.  For instance, 4 MOD 3 is still 1, but 5 MOD 3 is now -1, and 4.49 MOD 3 is still 1.49, but 4.51 MOD 3 is now -1.49.  Since we subtract the closest integer multiple, that means instead of getting the smallest positive remainder, we now get whichever remainder is closest to 0.
+This is an alteration of the modulo, whereby instead of removing the largest integer multiple that *fits* in the instance, you instead subtract whichever integer multiple is closest to the instance (with certain technicalities about when two multiples are equally close).  This is particularly useful in the application of finding the principle logarithm of something.  Since all complex numbers have infinitely many natural logs, each a distance 2πi away from each other, performing this operation on an unreduced logarithm, with a set to 2πi, will convert it into a principle logarithm, who's imaginary part falls within the range (-π,π].  It should be noted that this functions noticeably different from the traditional modulo, when performed on two real numbers.  For instance, 4 MOD 3 is still 1, but 5 MOD 3 is now -1, and 4.49 MOD 3 is still 1.49, but 4.51 MOD 3 is now -1.49.  Since we subtract the closest integer multiple, that means instead of getting the smallest positive remainder, we now get whichever remainder is closest to 0.
