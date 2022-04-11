@@ -1,95 +1,93 @@
 _If you were looking for the inverse trigonometric/hyperbolic functions, please click [here](https://github.com/vmathmachine/Complex-Numbers/wiki/Inverse-Trig-&-Hyp-Functions)._
 
-Please note, this article is out of date.  The trig and hyperbolic functions are now
-calculated via a more direct and less computationally expensive algorithm.
-
 The 6 main trigonometric and 6 main hyperbolic functions are all implemented in this library.
 They're all public methods in the Complex class which do not alter their instance.  They each also have a
 corresponding static method in the Cpx class, where the argument is in the parentheses rather than before the period.
 
-Cosine, Sine, and Tangent (cos, sin, and tan) are all defined through their hyperbolic equivalents: cosh, sinh, and tanh.
+Cosine, Sine, and Tangent (cos, sin, and tan) are all defined through their hyperbolic equivalents: cosh, sinh, and tanh.  This will likely change soon, however, due to the former being used more often than the latter.
 
 sec, csc, cot, sech, csch, and coth are all defined as the reciprocal of cos, sin, tan, cosh, sinh, and tanh respectively.  That is exaclty how they are defined in the code, and there's nothing else to it.
 
 ## Implementation:
 
-**Complex cosh(Complex z)**
+**Complex cosh()**
 
-Returns the hyperbolic cosine.  The code first tests for 3 special cases, before using the default formula.  In the default case, we utilize the formula cosh(z)=(e^z+e^-z)/2 to calculate the cosh function.  To save on costly exponentials, we rearrange the terms and rewrite it as cosh(z)=(e^z+1/(e^z))\*0.5.  Thus, we only have to compute one exponential (e^z) instead of two (e^z and e^-z).
+Returns the hyperbolic cosine.  The code first tests for 2 trivial special cases, before using the default case.  In the default case, we utilize the formula cosh(x+yi) = cosh(x)cos(y) + sinh(x)sin(y)i.  The cosh and sinh are computed with fsinhcosh, and the cos and sin are `Mafs.cos` and `Mafs.sin`.
 
-As I mentioned, though, there are 3 special cases.  If the input is strictly real, the `Math.cosh` of the real part is returned.  If the input is strictly imaginary, the `Math.cos` of the imaginary part is returned.  If the real part is greater than 709 or less than -709, our default formula would return an overflow, even though the cosh function isn't supposed to overflow until the real part reaches ~710.4758.
+As mentioned, though, there are 2 special cases.  If the input is strictly real, we return `Math.cosh(re)`+0i.  If the input is strictly imaginary, we return `Mafs.cos(im)`+0i.
 
-To avoid an overflow, we first drop the least significant term, which gives us 0.5\*e^z if z.re>0 and 0.5\*e^-z if z.re<0.  In other words, we get 0.5\*e^abs2(z).  If we rewrite that as e^(abs2(z)-ln(2)), then the overflow is fixed.
+**Complex sinh()**
 
-**Complex sinh(Complex z)**
+Returns the hyperbolic sine.  The code first tests for 2 trivial special cases, before using the default case.  In the default case, we utilize the formula sinh(x+yi) = sinh(x)cos(y) + cosh(x)sin(y)i.  The cosh and sinh are computed with fsinhcosh, and the cos and sin are `Mafs.cos` and `Mafs.sin`.
 
-Returns the hyperbolic sine.  The code first tests for 4 special cases, before using the default formula.  In the default case, we utilize the formula sinh(z)=(e^z-e^-z)/2 to calculate the sinh function.  To save on costly exponentials, we rearrange the terms and rewrite it as sinh(z)=(e^z-1/(e^z))\*0.5.  Thus, we only have to compute one exponential (e^z) instead of two (e^z and e^-z).
+As mentioned, though, there are 2 special cases.  If the input is strictly real, we return `Math.sinh(re)`+0i.  If the input is strictly imaginary, we return 0+`Mafs.sin(im)`i.
 
-As I mentioned, though, there are 4 special cases.  If the input is strictly real, the `Math.sinh` of the real part is returned.  If the input is strictly imaginary, i times the `Math.sin` of the imaginary part is returned.  If the real part is greater than 709 or less than -709, the default formula would return an overflow, even though the sinh function isn't supposed to overflow until the real part reaches ~710.4758.
+**Complex tanh()**
 
-To avoid an overflow, we first drop the least significant term, which gives us 0.5\*e^z if z.re>0 and -0.5\*e^-z if z.re<0.  In other words, we get 0.5\*csgn(z)*e^abs2(z).  If we rewrite that as csgn(z)\*e^(abs2(z)-ln(2)), then the overflow is fixed.
+Returns the hyperbolic tangent.  The code first tests for 3 special cases, before using the default case.  In the default case, we utilize the following formula: tanh(x+yi) = (sinh(2x)+sin(2y)i)/(cosh(2x)+cos(2y)).
 
-The last special case is a roundoff that occurs when the input is too small.  If the default formula were used on 1E-100, the formula would (in theory) give us (e^1E-100 - e^-1E-100)/2 which is about equal to ((1+1E-100)-(1-1E-100))/2 = (2E-100)/2 = 1E-10, which is the right answer.  However, that's just what would happen in theory.  In practice, double floating points don't have enough bits to store 1+1E-100 or 1-1E-100, and instead store them both as 1.  Thus, we'd get (1-1)/2 = 0.  To avoid this, whenever the lazy absolute value is less than 1E-4, we use the first two terms of the Taylor's series expansion of sinh(z) at 0, z+z³/6, to compute the sinh.
+As mentioned, though, there are 3 special cases.  If the input is strictly real, we return `Math.tanh(re)`+0i.  If the input is strictly imaginary, we return 0+`Mafs.tan(im)`i.  Finally, if the real part is more than 20 or less than -20, we return `Mafs.sgn(re)`+0i.
 
-**Complex tanh(Complex z)**
+It should be noted, however, there is another special case, and it has yet to be implemented.  It occurs when the input's real part is close to (but not equal to) 0, and the imaginary part is close to or equal to an odd multiple of π/2.  In this case, the input is supposed to be some large number inversely proportional to how far we are from 0+N*πi/2, but instead, it just gives ∞.
 
-Returns the hyperbolic tangent.  The code first tests for 4 special cases, before using the default formula.  In the default case, we utilize the formula tanh(z)=(e^z-e^-z)/(e^z+e^-z) to calculate the tanh function.  To save on costly exponentials, we multiply the numerator and denominator by e^z, yielding tanh(z)=(e^(2z)-1)/(e^(2z)+1).  Thus, we only have to compute one exponential (e^(2z)) instead of two (e^z and e^-z).
-
-As mentioned, there are 4 special cases.  If the input is strictly real, the `Math.tanh` of the real part is returned.  If the input is strictly imaginary, i times the `Math.tan` of the imaginary part is returned.  If the real part is greater than 300 or less than -300, the end result is completely indistinguishable from 1 or -1.  Thus, we return 1 if the real part is positive, -1 if the real part is negative; we return csgn(z.re).
-
-The last special case is a roundoff error that occurs when the input is too small.  If the default formula were used on 1E-100, we'd once again face a situation where, due to lack of precision, e^z-e^-z is computed as 1-1=0.  Literally the exact same as it was with the sinh.  Once again, to fix this, we use the first two terms of the Taylor's series expansion whenever the lazy absolute value is less than 1E-4.  For tanh, that expansion gives us z-z³/3.
-
-**Complex cos(Complex z)**
+**Complex cos()**
 
 Returns the cosine (in radians).  All the function does is copy the input, multiply by i, then return the cosh.
 
-**Complex sin(Complex z)**
+**Complex sin()**
 
 Returns the sine (in radians).  All the function does is copy the input, multiply by i, compute the sinh, multiply by -i, and return the result.
 
-**Complex tan(Complex z)**
+**Complex tan()**
 
 Returns the tangent (in radians).  All the function does is copy the input, multiply by i, compute the tanh, multiply by -i, and return the result.
 
-**Complex sec(Complex z)**
+**Complex sec()**
 
-**Complex csc(Complex z)**
+**Complex csc()**
 
-**Complex cot(Complex z)**
+**Complex cot()**
 
 Returns the secant, cosecant, and cotangent respectively (in radians).  All it does is compute the cosine/sine/tangent, then return the reciprocal.
 
-**Complex sech(Complex z)**
+**Complex sech()**
 
-**Complex csch(Complex z)**
+**Complex csch()**
 
-**Complex coth(Complex z)**
+**Complex coth()**
 
 Returns the hyperbolic secant, hyperbolic cosecant, and hyperbolic cotangent respectively.  All it does is compute the hyperbolic cosine/sine/tangent, then return the reciprocal.
 
 ## Background:
 
-Due to Euler's Identity, we now know that angles and trigonometry are heavily tied together with complex numbers and exponentials.
+Due to Euler's Formula (not to be confused with Euler's Identity), we now know that angles and trigonometry are heavily tied together with complex numbers and exponentials.  The formula states:
 
-One version of Euler's Identity is e^(Θi) = cos(Θ)+sin(Θ)i
+e^(Θi) = cos(Θ)+sin(Θ)i
 
 (Where Θ is in radians)
 
-Since nothing about this formula specifically restricts theta to being a real number, this allows us to extend trigonometric functions to all complex inputs.  The most obvious way to extend the cosine and sine is just to define them as the real and imaginary parts of e^(Θi).  However, such a definition is problematic, as it guarantees that the output can only ever be real.  Not only that, but it also removes all the fancy properties that make the cosine and sine so useful.  For instance, the identity cos²+sin²=1 would only be valid for real inputs.
+Since nothing about this formula specifically restricts theta to being a real number, this allows us to extend trigonometric functions to all complex inputs.
 
-An alternative way to define the cosine and sine is by observing that, if you apply Euler's identity to negative Θ, you get e^(-Θi) = cos(-Θ)+sin(-Θ)i = cos(Θ)-sin(Θ)i.
+The most obvious way to extend the cosine and sine is just to define them as the real and imaginary parts of e^(Θi).  However, this definition sucks.  It guarantees that the output can only ever be real.  Not only that, but it also removes all the fancy properties that make the cosine and sine so useful.  For instance, the identity cos²+sin²=1 would only be valid for real inputs.
 
-This means, if you take (e^(Θi)+e^(-Θi))/2, the sines will cancel out and we get cos(Θ).
+An alternative way to define the cosine and sine is by observing that, if you apply Euler's formula to negative Θ, you get:
 
-Alternatively, if you take (e^(Θi)-e^(-Θi))/(2i), the cosines will cancel out and we get sin(Θ).
+e^(-Θi) = cos(-Θ)+sin(-Θ)i = cos(Θ)-sin(Θ)i.
 
-Under this definition, all the nice fancy properties of cosines and sines are preserved.
+If you add together both formulas, then divide by 2, we find that (e^(Θi)+e^(-Θi))/2 = cos(θ)
 
-cos²Θ+sin²Θ = (e^(2Θi)+2e^0+e^(-2Θi))/4 + (e^(2Θi)-2e^0+e^(-2Θi))/(-4) = (e^(2Θi)+2+e^(-2Θi))/4 - (e^(2Θi)-2+e^(-2Θi))/4 = (e^(2Θi)+2+e^(-2Θi) -e^(2Θi)+2-e^(-2Θi))/4 = 4/4 = 1.
+Alternatively, if you subtract both formulas, then divide by 2i, we find that (e^(θi)-e^(-θi))/(2i) = sin(θ)
+
+
+Mathematicians went with this definition, because with it, all the nice fancy properties of cosines and sines are preserved.
+
+cos²(Θ)+sin²(Θ) = (e^(2Θi)+2e^0+e^(-2Θi))/4 + (e^(2Θi)-2e^0+e^(-2Θi))/(-4) = (e^(2Θi)+2+e^(-2Θi))/4 - (e^(2Θi)-2+e^(-2Θi))/4 = (e^(2Θi)+2+e^(-2Θi) -e^(2Θi)+2-e^(-2Θi))/4 = 4/4 = 1.
 
 cos(Θ)cos(φ)-sin(Θ)sin(φ) = (e^(Θi)+e^(-Θi))(e^(φi)+e^(-φi))/4 - (e^(Θi)-e^(-Θi))(e^(φi)-e^(-φi))/(-4) = (e^(Θi)+e^(-Θi))(e^(φi)+e^(-φi))/4 + (e^(Θi)-e^(-Θi))(e^(φi)-e^(-φi))/4 = (e^(Θi)(e^(φi)+e^(-φi)) + e^(-Θi)(e^(φi)+e^(-φi)))/4 + (e^(Θi)(e^(φi)-e^(-φi)) - e^(-Θi)(e^(φi)-e^(-φi)))/4 = (e^(Θi)(2e^(φi)) + e^(-Θi)(2e^(-φi)) )/4 = (e^((Θ+φ)i) + e^(-(Θ+φ)i))/2 = cos(Θ+φ)
 
 cos(Θ)sin(φ)+sin(Θ)cos(φ) = (e^(Θi)+e^(-Θi))(e^(φi)-e^(-φi))/(4i) + (e^(Θi)-e^(-Θi))(e^(φi)+e^(-φi))/(4i) = (e^(Θi)(e^(φi)-e^(-φi)) + e^(-Θi)(e^(φi)-e^(-φi)))/(4i) + (e^(Θi)(e^(φi)+e^(-φi)) - e^(-Θi)(e^(φi)+e^(-φi)))/(4i) = (e^(Θi)(2e^(φi)) - e^(-Θi)(2e^(-φi)) )/(4i) = (e^((Θ+φ)i) - e^(-(Θ+φ)i))/(2i) = sin(Θ+φ)
+
+d/dθ sin(θ) = d/dθ (e^(θi)-e^(-θi))/(2i) = (ie^(θi)-(-i)e^(-θi))/(2i) = (e^(θi)+e^(-θi))/2 = cos(θ)
 
 And so on and so forth.
 
@@ -103,7 +101,15 @@ sinh(x) is defined as sin(x\*i)/i
 
 tanh(x) is defined as tan(x\*i)/i
 
-And so on and so forth.  In other words, the hyperbolic function is defined as the original function, but with the input multiplied by i.  Then, we'd either multiply our answer by i, divide our answer by i, or do nothing.  Which one we did really just depended on which option gave us a real output given real inputs.
+And so on and so forth.  In other words, the hyperbolic function is defined as the original function, but with the input multiplied by i.  Then, we'd either multiply our answer by i, divide our answer by i, or do nothing.  Which one we did really just depended on which option gave us a real output given real inputs.  Alternatively, if we plug these definitions into the exponential formulas provided earlier, we find that:
+
+cosh(x) = (e^x+e^-x)/2
+
+sinh(x) = (e^x-e^-x)/2
+
+tanh(x) = (e^x-e^-x)/(e^x+e^-x)
+
+Which, you might notice, none of these formulas require any imaginary numbers.  Which may or may not be useful, if you happen to have a calculator that doesn't support imaginary numbers *or* have any hyperbolic functions built into it.
 
 The reason they're called hyperbolic functions is that, just as the trigonometric functions can be used to parameterize the unit circle, the hyperbolic functions can be used to parameterize the unit hyperbola.
 
@@ -117,34 +123,83 @@ There are also plenty of non-trig functions which satisfy these, such as the ver
 
 There's also a surprising application of the hyperbolic functions, the catenary arc.  Whenever you see a telephone wire sag, the shape it draws out is known as a catenary arc.  Which, we now know today, is the shape drawn out by the function y=cosh(x) (or, rather, some shifted shaled version of that graph).
 
-To be frank, there are many, many, many, many things that could be said about hyperbolic and trigonometric functions.  Instead of spending several days listing them all, I'll just move on to a question that needs to be addressed:
+To be frank, there are many, many, many, many things that could be said about hyperbolic and trigonometric functions.  Instead of spending several days listing them all, I'll just move on to something that needs to be addressed:
 
-## Why does this library define trig functions in terms of hyperbolic functions?
+## The Algorithms Used
 
-I mean, as I said, the hyperbolic functions were initially defined in terms of trig functions.  So it might seem strange that this library did it the other way around.  However, there is some strong logic here.  Put simply: the hyperbolic functions have a simpler definition than the trig functions.
+If you look at my code, or even read my earlier documentation, you might notice that those fancy formulas:
 
-As I said, the trig functions can be defined as:
+cos(θ) = (e^(θi)+e^(-θi))/2
 
-cos(x)=(e^(xi)+e^(-xi))/2
+sin(θ) = (e^(θi)-e^(-θi))/(2i)
 
-sin(x)=(e^(xi)-e^(-xi))/(2i)
+are nowhere to be seen.  What gives?  Why did you even show them to me if you weren't even gonna use them?
 
-tan(x)=(e^(xi)-e^(-xi))/(i(e^(xi)+e^(-xi)))
+Well, first of all, I felt it gave some useful background.  Rather than just waving my hands and saying "you can take cosines and sines of imaginary numbers that can't even be represented as angles," I decided it'd be better to do a full on nerd rant about why and how it even makes sense to do trigonometry on complex numbers.  Second of all, that was actually the algorithm I originally used to calculate trig functions, before I realized there was a more efficient algorithm.  And third of all, the explanation helps introduce the concept of hyperbolic trig functions, which are used in the new, more efficient algorithm.
 
-I also said the hyperbolic functions can be defined as
+You might be familiar with the relations:
 
-cosh(x)=cos(xi)
+cos(a+b) = cos(a)cos(b) - sin(a)sin(b)
 
-sinh(x)=sin(xi)/i
+sin(a+b) = sin(a)cos(b) + cos(a)sin(b)
 
-tanh(x)=tan(xi)/i
+Well, it just so happens that those formulas (as well as every other trig identity) also apply to non-real inputs.
 
-If we plug these formulas into one another, we get
+This is helpful, because what if instead of a and b, we had x (a real number) and y\*i (an imaginary number)?
 
-cosh(x)=(e^x+e^-x)/2
+cos(x+yi) = cos(x)cos(yi) - sin(x)sin(yi)
 
-sinh(x)=(e^x-e^-x)/2
+sin(x+yi) = sin(x)cos(yi) + cos(x)sin(yi)
 
-tanh(x)=(e^x-e^-x)/(e^x+e^-x)
+If you remember the earlier identities about the relationship between cosh, cos, and i and between sinh, sin, and i, you can plug those in to get
 
-You might notice that these new definitions have nothing to do with i.  They could honestly just be written as rational exponents, no complex numbers needed.  If we were to define the hyperbolic functions in terms of the trig functions, we'd have some unnecessary steps of multiplying by i, then dividing back by i, all the while nothing would really be gained as a result.  I suppose it would, in the grand scheme of things, still be pretty easy for the computer, considering the hardest part here is the exponents.  However, it would also make things a bit less intuitive.  The formulas would be clunkier.  There'd be some extra mulI's and divI's in the mix.  It's honestly just easier to define them all in terms of the hyperbolic functions and go from there.
+cos(x+yi) = cos(x)cosh(y) - sin(x)sinh(y)i
+
+sin(x+yi) = sin(x)cosh(y) + cos(x)sinh(y)i
+
+Which is great, because right off the bat, our components are already split up for us.  As long as we can calculate cos, sin, cosh, and sinh, we're set!
+
+But wait...what about tan?
+
+Well, tan is a bit more complicated.  But luckily, still doable.  And doable in a way that's a bit more efficient than just dividing sine by cosine.
+
+tan(x+yi) = sin(x+yi)/cos(x+yi)
+
+tan(x+yi) = (sin(x)cosh(y)+cos(x)sinh(y)i)/(cos(x)cosh(y)-sin(x)sinh(y)i)
+
+tan(x+yi) = (sin(x)cosh(y)+cos(x)sinh(y)i)(cos(x)cosh(y)+sin(x)sinh(y)i)/(cos²(x)cosh²(y)+sin²(x)sinh²(y))
+
+tan(x+yi) = (cos(x)sin(x)cosh²(y) + sin²(x)cosh(y)sinh(y)i + cos²(x)cosh(y)sinh(y)i - cos(x)sin(x)sinh²(y))/(cos²(x)cosh²(y)+sin²(x)sinh²(y))
+
+cos²(x)+sin²(x) = 1
+
+cosh²(y)-sinh²(y) = 1
+
+tan(x+yi) = (cos(x)sin(x) + cosh(y)sinh(y)i) / (cos²(x)cosh²(y)+sin²(x)sinh²(y))
+
+sin²(x) = 1-cos²(x)
+
+tan(x+yi) = (cos(x)sin(x) + cosh(y)sinh(y)i) / (cos²(x)cosh²(y)+sinh²(y)-cos²(x)sinh²(y))
+
+tan(x+yi) = (cos(x)sin(x) + cosh(y)sinh(y)i) / (cos²(x)+sinh²(y))
+
+tan(x+yi) = (cos(x)sin(x) + cosh(y)sinh(y)i) / (cos²(x)+cosh²(y)-1)
+
+tan(x+yi) = (2cos(x)sin(x) + 2cosh(y)sinh(y)i) / (2cos²(x)+2cosh²(y)-2)
+
+2cos(x)sin(x) = sin(2x)
+
+2cosh(y)sinh(y) = sinh(2y)
+
+2cos²(x)-1 = cos(2x)
+
+2cosh²(y)-1 = cosh(2y)
+
+tan(x+yi) = (sin(2x)+sinh(2y)i) / (cos(2x)+cosh(2y))
+
+tan(x+yi) = sin(2x) / (cos(2x)+cosh(2y)) + sinh(2y)i / (cos(2x)+cosh(2y))
+
+And, there we have it.  A formula for the tangent of a complex number.
+
+
+(NOTE: as of right now, trig functions are actually defined in terms of their hyperbolic counterparts.  I originally did it that way because, back when they were all defined in terms of exponentials, it was just easier that way.  However, as I struggle to come up with a good explanation for why trig functions should be defined in terms of hyperbolics, instead of just vice versa, I realize that, due to one being used more often than the other, it might be best to swap them around.  At least for the normal trig functions.  For the inverses, though, it still makes sense that way).
