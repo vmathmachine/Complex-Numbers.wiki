@@ -167,7 +167,7 @@ tan(x+yi) = sin(x+yi)/cos(x+yi)
 
 tan(x+yi) = (sin(x)cosh(y)+cos(x)sinh(y)i)/(cos(x)cosh(y)-sin(x)sinh(y)i)
 
-tan(x+yi) = (sin(x)cosh(y)+cos(x)sinh(y)i)(cos(x)cosh(y)+sin(x)sinh(y)i)/(cos²(x)cosh²(y)+sin²(x)sinh²(y))
+tan(x+yi) = (sin(x)cosh(y)+cos(x)sinh(y)i)\*(cos(x)cosh(y)+sin(x)sinh(y)i)/(cos²(x)cosh²(y)+sin²(x)sinh²(y))
 
 tan(x+yi) = (cos(x)sin(x)cosh²(y) + sin²(x)cosh(y)sinh(y)i + cos²(x)cosh(y)sinh(y)i - cos(x)sin(x)sinh²(y))/(cos²(x)cosh²(y)+sin²(x)sinh²(y))
 
