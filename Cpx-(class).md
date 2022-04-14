@@ -1,4 +1,4 @@
-Cpx is a static subclass of the Complex class.
+Cpx is a static subclass of the Mafs class.
 Cpx allows for Complex functions to be implemented external to the Complex class.  People familiar with C++ might find the implemented functions functionally similar to friend functions.
 Cpx stands for "complex".  It's intentionally short so that calls to it are quick and take up little screen real estate.
 
