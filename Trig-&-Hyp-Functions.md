@@ -10,37 +10,37 @@ sec, csc, cot, sech, csch, and coth are all defined as the reciprocal of cos, si
 
 ## Implementation:
 
-**Complex cosh()**
-
-Returns the hyperbolic cosine.  The code first tests for 2 trivial special cases, before using the default case.  In the default case, we utilize the formula cosh(x+yi) = cosh(x)cos(y) + sinh(x)sin(y)i.  The cosh and sinh are computed with fsinhcosh, and the cos and sin are `Mafs.cos` and `Mafs.sin`.
-
-As mentioned, though, there are 2 special cases.  If the input is strictly real, we return `Math.cosh(re)`+0i.  If the input is strictly imaginary, we return `Mafs.cos(im)`+0i.
-
-**Complex sinh()**
-
-Returns the hyperbolic sine.  The code first tests for 2 trivial special cases, before using the default case.  In the default case, we utilize the formula sinh(x+yi) = sinh(x)cos(y) + cosh(x)sin(y)i.  The cosh and sinh are computed with fsinhcosh, and the cos and sin are `Mafs.cos` and `Mafs.sin`.
-
-As mentioned, though, there are 2 special cases.  If the input is strictly real, we return `Math.sinh(re)`+0i.  If the input is strictly imaginary, we return 0+`Mafs.sin(im)`i.
-
-**Complex tanh()**
-
-Returns the hyperbolic tangent.  The code first tests for 3 special cases, before using the default case.  In the default case, we utilize the following formula: tanh(x+yi) = (sinh(2x)+sin(2y)i)/(cosh(2x)+cos(2y)).
-
-As mentioned, though, there are 3 special cases.  If the input is strictly real, we return `Math.tanh(re)`+0i.  If the input is strictly imaginary, we return 0+`Mafs.tan(im)`i.  Finally, if the real part is more than 20 or less than -20, we return `Mafs.sgn(re)`+0i.
-
-It should be noted, however, there is another special case, and it has yet to be implemented.  It occurs when the input's real part is close to (but not equal to) 0, and the imaginary part is close to or equal to an odd multiple of π/2.  In this case, the input is supposed to be some large number inversely proportional to how far we are from 0+N*πi/2, but instead, it just gives ∞.
-
 **Complex cos()**
 
-Returns the cosine (in radians).  All the function does is copy the input, multiply by i, then return the cosh.
+Returns the cosine (in radians).  The code first tests for 2 trivial special cases, before using the default case.  In the default case, we utilize the formula cos(x+yi) = cos(x)cosh(y) - sin(x)sinh(y)i.  The cosh and sinh are computed with `Mafs.fsinhcosh`, and the cos and sin are `Mafs.cos` and `Mafs.sin`.
+
+As mentioned, though, there are 2 special cases.  If the input is strictly real, we return `Mafs.cos(re)`+0i.  If the input is strictly imaginary, we return `Math.cosh(im)`+0i.
 
 **Complex sin()**
 
-Returns the sine (in radians).  All the function does is copy the input, multiply by i, compute the sinh, multiply by -i, and return the result.
+Returns the sine (in radians).  The code first tests for 2 trivial special cases, before using the default case.  In the default case, we utilize the formula sin(x+yi) = sin(x)cosh(y) + cos(x)sinh(y)i.  The cosh and sinh are computed with `Mafs.fsinhcosh`, and the cos and sin are `Mafs.cos` and `Mafs.sin`.
+
+As mentioned, though, there are 2 special cases.  If the input is strictly real, we return `Mafs.sin(re)`+0i.  If the input is strictly imaginary, we return 0+`Math.sinh(im)`i.
 
 **Complex tan()**
 
-Returns the tangent (in radians).  All the function does is copy the input, multiply by i, compute the tanh, multiply by -i, and return the result.
+Returns the tangent (in radians).  The code first tests for 3 special cases, before using the default case.  In the default case, we utilize the following formula: tan(x+yi) = (sin(2x)+sinh(2y)i)/(cos(2x)+cosh(2y)).
+
+As mentioned, though, there are 3 special cases.  If the input is strictly real, we return `Mafs.tan(re)`+0i.  If the input is strictly imaginary, we return 0+`Math.tanh(im)`i.  Finally, if the imaginary part is more than 20 or less than -20, we return 0+`Mafs.sgn(im)`i.
+
+It should be noted, however, there is another special case, and it has yet to be implemented.  It occurs when the input's imaginary part is close to (but not equal to) 0, and the real part is close to or equal to an odd multiple of π/2.  In this case, the input is supposed to be some large number inversely proportional to how far we are from N*π/2+0i, but instead, it just gives ∞.
+
+**Complex cosh()**
+
+Returns the hyperbolic cosine.  All the function does is copy the input, multiply by i, then return the cos.
+
+**Complex sinh()**
+
+Returns the hyperbolic sine.  All the function does is copy the input, multiply by i, compute the sin, multiply by -i, and return the result.
+
+**Complex tanh()**
+
+Returns the hyperbolic tangent.  All the function does is copy the input, multiply by i, compute the tan, multiply by -i, and return the result.
 
 **Complex sec()**
 
@@ -79,7 +79,7 @@ If you add together both formulas, then divide by 2, we find that (e^(Θi)+e^(-�
 Alternatively, if you subtract both formulas, then divide by 2i, we find that (e^(θi)-e^(-θi))/(2i) = sin(θ)
 
 
-Mathematicians went with this definition, because with it, all the nice fancy properties of cosines and sines are preserved.
+Mathematicians went with this definition, because with it, all the nice fancy properties of cosines and sines are preserved.  Observe:
 
 cos²(Θ)+sin²(Θ) = (e^(2Θi)+2e^0+e^(-2Θi))/4 + (e^(2Θi)-2e^0+e^(-2Θi))/(-4) = (e^(2Θi)+2+e^(-2Θi))/4 - (e^(2Θi)-2+e^(-2Θi))/4 = (e^(2Θi)+2+e^(-2Θi) -e^(2Θi)+2-e^(-2Θi))/4 = 4/4 = 1.
 
@@ -119,9 +119,9 @@ The coordinates (cosh(t), sinh(t)) will always lie on the unit hyperbola.
 
 Of course, circles are far more common than hyperbolas, so it might initially seem a bit superfluous to do so.  However, it's not just the shape we're concerned about.  Many applications of trig functions arise from the very relation x²+y²=(some constant), which plots out a circle.  Similarly, many applications of the hyperbolic functions arise from the relation x²-y²=(some constant), which plots out a hyperbola.  The first identity can be satisfied not only by sine and cosine, mind you, but also by sech and tanh.  Meanwhile, the second identity can be satisfied by sec and tan, csc and cot, cosh and sinh, or coth and csch.
 
-There are also plenty of non-trig functions which satisfy these, such as the very simple (x²-y²)/(x²+y²), 2xy/(x²+y²) (which is the formula most commonly used to find rational Pythagorean triples).
+There are also plenty of non-trig functions which satisfy the identity x²+y²=1, such as the very simple x(t,u) = (t²-u²)/(t²+u²), y(t,u) = 2tu/(t²+u²) (which is the formula most commonly used to find rational Pythagorean triples).
 
-There's also a surprising application of the hyperbolic functions, the catenary arc.  Whenever you see a telephone wire sag, the shape it draws out is known as a catenary arc.  Which, we now know today, is the shape drawn out by the function y=cosh(x) (or, rather, some shifted shaled version of that graph).
+There's also a surprising application of the hyperbolic functions, the catenary arc.  Whenever you see a telephone wire sag, the shape it draws out is known as a catenary arc.  Which, we now know today, is the shape drawn out by the function y=cosh(x) (or, rather, some shifted shaled version of that graph).  In fact, if you take any uniformly dense string, hold both ends in random locations, and wait long enough, it'll eventually take the shape of a catenary arc.  That's because this is the only shape a string can take such that the net force on all points on the string is equal to 0 (assuming it's affected by the force of gravity), so when it eventually loses all of it's energy to heat, it must eventually take that shape.  And before you get any bright ideas, yes, a straight line is also a catenary arc.  If you zoom in infinitely close to a catenary shape, you'll see a straight line.
 
 To be frank, there are many, many, many, many things that could be said about hyperbolic and trigonometric functions.  Instead of spending several days listing them all, I'll just move on to something that needs to be addressed:
 
@@ -200,6 +200,3 @@ tan(x+yi) = (sin(2x)+sinh(2y)i) / (cos(2x)+cosh(2y))
 tan(x+yi) = sin(2x) / (cos(2x)+cosh(2y)) + sinh(2y)i / (cos(2x)+cosh(2y))
 
 And, there we have it.  A formula for the tangent of a complex number.
-
-
-(NOTE: as of right now, trig functions are actually defined in terms of their hyperbolic counterparts.  I originally did it that way because, back when they were all defined in terms of exponentials, it was just easier that way.  However, as I struggle to come up with a good explanation for why trig functions should be defined in terms of hyperbolics, instead of just vice versa, I realize that, due to one being used more often than the other, it might be best to swap them around.  At least for the normal trig functions.  For the inverses, though, it still makes sense that way).
