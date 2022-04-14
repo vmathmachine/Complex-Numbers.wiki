@@ -1,5 +1,5 @@
 Cpx is a static subclass of the Mafs class.
-Cpx allows for Complex functions to be implemented external to the Complex class.  People familiar with C++ might find the implemented functions functionally similar to friend functions.
+Cpx allows for complex functions to be implemented external to the Complex class.  People familiar with C++ might find the implemented functions functionally similar to friend functions.
 Cpx stands for "complex".  It's intentionally short so that calls to it are quick and take up little screen real estate.
 
 The purpose of this tab is so that, if someone wants to create a math heavy function, they can create a class which extends Cpx and declare the function inside that class.  That way, they can just casually say "sin(inp)" or "exp(number)" within that chunk of code.  However, if for any reason, the programmer is unable to declare it in such a way (for instance, maybe they have to declare the function within another class which strictly cannot extend Cpx), the short name still gives minimal hassle in implementation.
