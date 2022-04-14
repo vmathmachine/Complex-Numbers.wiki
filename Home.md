@@ -20,7 +20,7 @@ Technically, there's also a fifth class: ComplexNumbers.  But, it's really just 
 
 Each class has its own set of features:
 
-[Mafs](https://github.com/vmathmachine/Complex-Numbers/wiki/List-of-Functions-and-Constants-in-%22Mafs%22) contains some math features (mostly just stuff for doubles) that help the complex numbers do what they need to.  It also contains some fundamental math constants.
+[Mafs](https://github.com/vmathmachine/Complex-Numbers/wiki/List-of-Fields-and-Methods-in-%22Mafs%22) contains some math features (mostly just stuff for doubles) that help the complex numbers do what they need to.  It also contains some fundamental math constants.
 
 [Complex](https://github.com/vmathmachine/Complex-Numbers/wiki/List-of-Functions-Implemented-in-%22Complex%22) contains the actual Complex Number object, as well as all built in functions, such as string conversion, copy constructors, set functions, and of course complex number math.
 
