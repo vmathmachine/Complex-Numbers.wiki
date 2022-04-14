@@ -17,6 +17,10 @@ Also, just so we're covering all grounds, I might as well list the fields:
 
 **double im** the imaginary part of this instance
 
+**static boolean cbrt_Option**
+
+This determines which convention is used to compute the cube root.  True means cbrt(-1)=-1.  False means cbrt(-1)=(1+√(3)i)/2.  It's set to true by default.
+
 ## Constructors:
 
 
@@ -376,17 +380,19 @@ Returns the principle square root of the instance.  Implementation details as we
 
 **Complex cbrt()**
 
-Returns the principle cube root of the instance.  Except when the instance is a negative real number, then it returns the negative real cube root.  Unlike with the square root, Casus Irreducibilis prevents us from representing angle trisection in terms of arithmetic operations, radicals, and real numbers.  Thus, the only way to implement the cube root of a complex number is to convert to polar, cube root the magnitude and divide the angle by 3, then convert back to rectangular and return the result.  (Technically, it would be mathematically easier to use numerical methods to solve the cube root, but that would only be advantageous if implemented in a lower level language.  Since trigonometry and powers are built into the ALU (Arithmetic Logic Unit) of all modern computers, this ends up being faster in java due to there being less overhead).
+Returns the principle cube root of the instance.  Unlike with the square root, Casus Irreducibilis prevents us from representing angle trisection in terms of arithmetic operations, radicals, and real numbers.  Thus, the only way to implement the cube root of a complex number is to convert to polar, cube root the magnitude and divide the angle by 3, then convert back to rectangular and return the result.  (Technically, it would be mathematically easier to use numerical methods to solve the cube root, but that would only be advantageous if implemented in a lower level language.  Since trigonometry and powers are built into the ALU (Arithmetic Logic Unit) of all modern computers, this ends up being faster in java due to there being less overhead).
+
+It should be noted that there's a slight bit of nuance to this function.  When working in the world of strictly real numbers, it's generally accepted that the cube root of a negative real number is another negative real number.  This is fine in that scenario, but causes some problems when working with complex numbers.  Just as every number has 2 square roots (except 0), every number has 3 cube roots (except 0).  For instance, the 3 cube roots of 1 are 1, (-1+√(3)i)/2, and (-1-√(3)i)/2.  Don't believe me?  Try FOILing it out.  And just like with square roots, we've defined something known as the "principal cube root".  Whereby we just take one of the cube roots, and accept that the other 2 are just that number times one of the complex cube roots of 1.  Similar to how we can just take one of the square roots, and accept the other one is just that number times -1 (the other square root of 1).  By convention, we pick whichever cube root has the largest real part.  If it's a tie, we pick whichever one has the largest imaginary part.  By this definition, the cube root of -1 is no longer -1, but instead (1+√(3)i)/2.  So...which one should it be?  Should it be the real cube root?  Or the cube root which is more continuous with the rest of the cube roots?  The answer, I let you decide.  The static field `cbrt_Option` determines which convention we go by.  If true, the cube root of a negative real is a negative real.  If false, it's the cube root in quadrant I of the complex plane.
 
 ***
 
 **Complex exp()**
 
-Returns Euler's number e raised to the power of the instance.  Due to Euler's identity, this is equal to exp(re)\*(cos(im)+i\*sin(im)).
+Returns Euler's number e raised to the power of the instance.  Due to Euler's formula, this is equal to exp(re)\*(cos(im)+i\*sin(im)).
 
 **Complex ln()**
 
-Returns the natural (base e) logarithm of the instance.  More specifically, it returns the principle natural logarithm, since there are infinitely many.  Due to Euler's identity, this is equal to ln|instance| + argument\*i.
+Returns the natural (base e) logarithm of the instance.  More specifically, it returns the principle natural logarithm, since there are infinitely many (each separated by an integer multiple of 2πi).  Due to Euler's formula, this is equal to ln|instance| + argument\*i.
 
 ***
 
@@ -434,36 +440,36 @@ Admittedly, I don't use this very often.
 
 **Complex mod_v2(Complex a)**
 
-This is an alteration of the modulo, whereby instead of removing the largest integer multiple that *fits* in the instance, you instead subtract whichever integer multiple is closest to the instance (with certain technicalities about when two multiples are equally close).  This is particularly useful in the application of finding the principle logarithm of something.  Since all complex numbers have infinitely many natural logs, each a distance 2πi away from each other, performing this operation on an unreduced logarithm, with a set to 2πi, will convert it into a principle logarithm, who's imaginary part falls within the range (-π,π].  It should be noted that this functions noticeably different from the traditional modulo, when performed on two real numbers.  For instance, 4 MOD 3 is still 1, but 5 MOD 3 is now -1, and 4.49 MOD 3 is still 1.49, but 4.51 MOD 3 is now -1.49.  Since we subtract the closest integer multiple, that means instead of getting the smallest positive remainder, we now get whichever remainder is closest to 0.
+This is an alteration of the modulo, whereby instead of removing the largest integer multiple that *fits* in the instance, you instead subtract whichever integer multiple is closest to the instance (with certain technicalities about when two multiples are equally close).  This is particularly useful in the application of finding the principle logarithm of something.  Since all complex numbers have infinitely many natural logs, each a distance 2πi away from each other, performing this operation on an un-reduced logarithm, with a set to 2πi, will convert it into a principle logarithm, who's imaginary part falls within the range (-π,π].  It should be noted that this functions noticeably different from the traditional modulo, when performed on two real numbers.  For instance, 4 MOD 3 is still 1, but 5 MOD 3 is now -1, and 4.49 MOD 3 is still 1.49, but 4.51 MOD 3 is now -1.49.  Since we subtract the closest integer multiple, that means instead of getting the smallest positive remainder, we now get whichever remainder is closest to 0.
 
 ## Trigonometry:
 
-Both the cosh, sinh, and tanh functions are implemented in such a way that the `Math.exp` function is called at most once.
+Both the cos, sin, and tan functions are implemented in such a way that the `Math.exp` function is called at most once.
 Implementation details for trigonometric and hyperbolic functions are available [here](https://github.com/vmathmachine/Complex-Numbers/wiki/Trig-&-Hyp-Functions).
-
-**Complex cosh()**
-
-Returns the hyperbolic cosine of the instance.
-
-**Complex sinh()**
-
-Returns the hyperbolic sine of the instance.
-
-**Complex tanh()**
-
-Returns the hyperbolic tangent of the instance.
 
 **Complex cos()**
 
-Returns the cosine.  This is computed by mulI().cosh();
+Returns the cosine of the complex instance.
 
 **Complex sin()**
 
-Returns the sine.  This is computed by mulI().sinh().diveqI();
+Returns the sine of the complex instance.
 
 **Complex tan()**
 
-Returns the tangent.  This is computed by mulI().tanh().diveqI();
+Returns the tangent of the complex instance.
+
+**Complex cosh()**
+
+Returns the hyperbolic cosine of the instance.  This is computed by mulI().cos();
+
+**Complex sinh()**
+
+Returns the hyperbolic sine of the instance.  This is computed by mulI().sin().diveqI();
+
+**Complex tanh()**
+
+Returns the hyperbolic tangent of the instance.  This is computed by mulI().tan().diveqI();
 
 **Complex sec()**
 
@@ -481,7 +487,7 @@ Returns the secant, cosecant, cotangent, hyperbolic secant, hyperbolic cosecant,
 
 ## Inverse Trigonometry:
 
-Implementation details for these can be found on the page on [Inverse Trigonometric Functions](https://github.com/vmathmachine/Complex-Numbers/wiki/Inverse-Trig-&-Hyp-Functions).  It should be noted that each inverse trig function technically has infinitely many solutions, and these functions will only return the principal solutions.
+Implementation details for these can be found on the page on [Inverse Trigonometric Functions](https://github.com/vmathmachine/Complex-Numbers/wiki/Inverse-Trig-&-Hyp-Functions).  It should be noted that each inverse trig function technically has infinitely many solutions, and these functions will only return the principal solutions.  If you want to know how to find the other solutions, check the bottom of that page.  It should also be noted that, unlike with non-inverse trig functions, where the hyperbolic functions are defined in terms of their regular-trig counterparts, for inverse functions, it's vice versa.  This is because the logarithmic formulas for hyperbolic inverses are simpler than that of the regular trig inverses.
 
 **Complex acosh()**
 
