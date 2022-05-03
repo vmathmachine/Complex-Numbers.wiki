@@ -14,6 +14,8 @@ It should be noted that most functions in Cpx2 are what are known as Special fun
 
 Contains the Bernoulli numbers from 0 to 14 inclusive.  Bernoulli[1] is positive 1/2.
 
+***
+
 ## Gamma and Related Functions
 
 The following are all methods related to the gamma function.
