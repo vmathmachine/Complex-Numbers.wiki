@@ -37,7 +37,7 @@ In the special case that our input is negative, both square roots will be imagin
 
 # Algorithm
 
-Thanks to Euler's identity, Complex Numbers can be written in rectangular form:
+Thanks to Euler's formula, complex numbers can be written in rectangular form:
 
 1+i
 
