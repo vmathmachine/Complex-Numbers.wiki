@@ -22,7 +22,7 @@ Each class has its own set of features:
 
 [Mafs](https://github.com/vmathmachine/Complex-Numbers/wiki/List-of-Fields-and-Methods-in-%22Mafs%22) contains some math features (mostly just stuff for doubles) that help the complex numbers do what they need to.  It also contains some fundamental math constants.
 
-[Complex](https://github.com/vmathmachine/Complex-Numbers/wiki/List-of-Functions-Implemented-in-%22Complex%22) contains the actual Complex Number object, as well as all built in functions, such as string conversion, copy constructors, set functions, and of course complex number math.
+[Complex](https://github.com/vmathmachine/Complex-Numbers/wiki/List-of-Fields-and-Methods-in-%22Complex%22) contains the actual Complex Number object, as well as all built in functions, such as string conversion, copy constructors, set functions, and of course complex number math.
 
 [Cpx](https://github.com/vmathmachine/Complex-Numbers/wiki/List-of-Functions-Implemented-in-%22Cpx%22) Contains a set of complex number functions which are best suited for implementation outside of the Complex class, such as sub(double, Complex).
 
