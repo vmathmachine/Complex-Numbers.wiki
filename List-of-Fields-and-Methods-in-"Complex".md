@@ -1,5 +1,5 @@
-This is a list of all functions declared in Complex.  All functions in it are public.  None of them are static.
-All functions will be listed as
+This is a list of all fields and methods defined in Complex.  All fields and methods are public.  None of the methods are static.
+All methods will be listed as
 
 > What_It_Returns Name_Of_Function([input parameter(s)])
 
@@ -9,8 +9,6 @@ When a function is called in the form:
 
 That Complex_Number will henceforth be referred to as the instance.
 
-Also, just so we're covering all grounds, I might as well list the fields:
-
 ## Fields:
 
 **double re** the real part of this instance
@@ -19,9 +17,9 @@ Also, just so we're covering all grounds, I might as well list the fields:
 
 **static boolean cbrt_Option**
 
-This determines which convention is used to compute the cube root.  True means cbrt(-1)=-1.  False means cbrt(-1)=(1+√(3)i)/2.  It's set to true by default.
+This determines which convention is used to compute the cube root.  True means cbrt(-1)=-1.  False means cbrt(-1)=(1+√(3)i)/2.  It's set to true by default because that's the setting most people are familiar with.
 
-## Constructors:
+## Constructors / Pseudo-constructors:
 
 
 **Complex()**
@@ -44,29 +42,29 @@ Returns instance of x+yi
 
 **Complex clone()**
 
-Returns a deep copy of the instance.  That is, it creates a new instance of Complex that has identical real and imaginary parts, but a different reference ID.
+Returns a deep copy of the instance.  That is, it creates a new instance of Complex that has identical real and imaginary parts, but isn't the same object.
 
 **Complex copy()**
 
-Returns a deep copy of the instance.  That is, it creates a new instance of Complex that has identical real and imaginary parts, but a different reference ID.
+Returns a deep copy of the instance.  That is, it creates a new instance of Complex that has identical real and imaginary parts, but isn't the same object.
 
 ***
 
 **void set(double x, double y)**
 
-Sets the real and imaginary parts equal to x and y, respectively, without changing the local reference.
+Sets the real and imaginary parts equal to x and y, respectively.
 
 **void set(Complex z)**
 
-Sets the real and imaginary parts equal to z.re and z.im, respectively, without changing the local reference.
+Sets the real and imaginary parts equal to z.re and z.im, respectively.
 
 **void set(double x)**
 
-Sets equal to x+0i without changing the local reference.
+Sets equal to x+0i.
 
 **void setI(double y)**
 
-Sets equal to 0+yi without changing the local reference.
+Sets equal to 0+yi.
 
 **void setCheck(double x, double y)**
 
@@ -74,7 +72,7 @@ Sets equal to x+yi, then performs a check on it to differentiate NaNs from Infin
 
 **void setPolar(double r, double ang)**
 
-Sets the coordinates in polar notation.
+Sets equal to r∠ang in polar notation.
 
 **void setRe(double x)**
 
@@ -103,19 +101,19 @@ Tests if the instance is *numerically* equivalent to x+yi.  Returns true if they
 
 **boolean equals(double x)**
 
-Tests if the instance is numerically equivalent to x+0i.  Returns true if they equal, false if they don't.
+Tests if the instance is numerically equivalent to x+0i.
 
 **boolean equalsI(double y)**
 
-Tests if they instance is numerically equivalent to 0+yi.  Returns true if they equal, false if they don't.
+Tests if they instance is numerically equivalent to 0+yi.
 
 **boolean equalsPolar(double r, double ang)**
 
-Tests if its polar coordinates are equal to the inputted ones.  Returns true if they equal, false if they don't.
+Tests if its polar coordinates are equal to the inputted ones.
 
 **boolean equals(Object o)**
 
-Returns true if the object is complex and numerically equivalent to the instance, false otherwise.
+Returns true if the object is complex and numerically equivalent to the instance, and false otherwise.
 
 **int hashCode()**
 
@@ -163,7 +161,7 @@ Returns whether or not the instance is a natural number.  Natural numbers are ma
 
 Returns the instance written as a String.  When the imaginary part is infinite, it returns "Complex Overflow".  If the real part overflows, but the imaginary part doesn't, it returns either "Overflow" or "Negative Overflow".  Otherwise, the output is written in the basic real + imaginary i notation.  This implementation, while deceptively simple in appearance, is actually quite complex.  There are a lot of things to consider, lest you end up writing i as 0+1i.
 
-There's also an extra rule to consider.  If one of the components is significantly smaller than the other, and also less than 1E-12, it is not included.  This is to avoid undesirable roundoff error.  This was originally implemented with the applications to a calculator in mind.  Plans to make the toString() more customizable to the user's need are in development.
+There's also an extra rule to consider.  If one of the components is significantly smaller than the other, and also less than 1E-12, it is not included.  This is to avoid undesirable round-off error.  This was originally implemented with the applications to a calculator in mind.  Plans to make the toString() more customizable to the user's need are in development.
 
 **String polarString()**
 
@@ -221,88 +219,84 @@ Rotates this instance by `ang` radians counterclockwise, then returns said insta
 
 
 ## Basic Arithmetic:
-Note that it might be useful to look at the implementation details to get a sense of how computationally expensive each function is.
-Also note that all functions containing "eq" at the end will change the instance's re and im components.
+
+Note: [another wiki page](https://github.com/vmathmachine/Complex-Numbers/wiki/Arithmetic-Operations) exists explaining all you need to know about these functions.  Also note that functions ending in "eq" are equivalent to +=, -=, \*=, or /=; they mutate the instance (and also return the instance).  Meanwhile, functions that don't end in "eq" create new instances without altering the original (and return that new instance).
 
 ***
 
-**Complex add(double a)**
+**Complex add(double a)** Copies and adds a+0i
 
-Creates a new instance equal to the original instance plus a+0i.
+**Complex add(Complex a)** Copies and adds the complex number a
 
-**Complex sub(double a)**
+**Complex add(double x, double y)** Copies and adds x+yi
 
-Creates a new instance equal to the original instance minus a+0i.
+**Complex addI(double a)** Copies and adds 0+ai
 
-**Complex mul(double a)**
 
-Creates a new instance equal to the original instance times a+0i.
+**Complex sub(double a)** Copies and subtracts a+0i
 
-**Complex div(double a)**
+**Complex sub(Complex a)** Copies and subtracts the complex number a
 
-Creates a new instance equal to the original instance divided by a+0i.
+**Complex sub(double x, double y)** Copies and subtracts x+yi
 
-**Complex mulI(double a)**
+**Complex subI(double a)** Copies and subtracts 0+ai
 
-Creates a new instance equal to the original instance times 0+ai.
 
-***
+**Complex mul(double a)** Copies and multiplies by a+0i
 
-**Complex add(Complex a)**
+**Complex mul(Complex a)** Copies and multiplies by the complex number a
 
-Creates a new instance equal to the original instance plus a.
+**Complex mul(double x, double y)** Copies and multiplies by x+yi
 
-**Complex sub(Complex a)**
+**Complex mulI(double a)** Copies and multiplies by 0+ai
 
-Creates a new instance equal to the original instance minus a.
 
-**Complex mul(Complex a)**
+**Complex div(double a)** Copies and divides by a+0i
 
-Creates a new instance equal to the original instance times a.
+**Complex div(Complex a)** Copies and divides by the complex number a
 
-**Complex div(Complex a)**
+**Complex div(double x, double y)** Copies and divides by x+yi
 
-Creates a new instance equal to the original instance divided by a.
+**Complex divI(double a)** Copies and divides by 0+ai
 
 ***
 
-**Complex addeq(Complex a)**
+**Complex addeq(double a)** adds a+0i to the instance
 
-Adds Complex a to the instance and returns the instance.
+**Complex addeq(Complex a)** adds the complex number a to the instance
 
-**Complex subeq(Complex a)**
+**Complex addeq(double x, double y)** adds x+yi to the instance
 
-Subtracts Complex a from the instance and returns the instance.
+**Complex addeqI(double a)** adds 0+ai to the instance
 
-**Complex muleq(Complex a)**
 
-Multiplies the instance by Complex a and returns the instance.
+**Complex subeq(double a)** subtracts a+0i from the instance
 
-**Complex diveq(Complex a)**
+**Complex subeq(Complex a)** subtracts the complex number a from the instance
 
-Divides the instance by Complex a and returns the instance.
+**Complex subeq(double x, double y)** subtracts x+yi from the instance
+
+**Complex subeqI(double a)** subtracts 0+ai from the instance
+
+
+**Complex muleq(double a)** multiplies the instance by a+0i
+
+**Complex muleq(Complex a)** multiplies the instance by the complex number a
+
+**Complex muleq(double x, double y)** multiplies the instance by x+yi
+
+**Complex muleqI(double a)** multiplies the instance by 0+ai
+
+
+**Complex diveq(double a)** divides the instance by a+0i
+
+**Complex diveq(Complex a)** divides the instance by the complex number a
+
+**Complex diveq(double x, double y)** divides the instance by x+yi
+
+**Complex diveqI(double a)** divides the instance by 0+ai
 
 ***
-
-**Complex muleqI(double a)**
-
-Multiplies the instance by 0+ai and returns the instance.
-
-**Complex addeq(doublea)**
-
-Adds a+0i to the instance and returns the instance.
-
-**Complex subeq(double a)**
-
-Subtracts a+0i from the instance and returns the instance.
-
-**Complex muleq(double a)**
-
-Multiplies the instance by a+0i and returns the instance.
-
-**Complex diveq(double a)**
-
-Divides the instance by a+0i and returns the instance.
 
 ## Negation And Other Simple Operations:
 
@@ -341,7 +335,11 @@ Multiplies the instance by +i and returns it
 Multiplies the instance by -i and returns it
 
 
-## Polar Operations:
+## Complex Parts:
+
+**double re()** Returns the real part.
+
+**double im()** Returns the imaginary part.
 
 **double absq()**
 
@@ -354,6 +352,10 @@ Returns the abolute value, equal to the pythagorean distance from 0+0i, or simpl
 **double arg()**
 
 Returns the polar argument, equal to the angle counterclockwise from the positive real axis.  Or, simply, atan2(im,re).  When the input is purely real or purely imaginary, it skips the inverse trig step and either returns 0, π/2, -π/2, or π.  Note that, for the sake of consistency, it never returns -π.
+
+**Complex sgn()**
+
+Returns the signum.  Equals 0 when the instance is 0.  Otherwise, it's equal to the instance divided by its absolute value.
 
 
 ## Reciprocal, Square Root, and Other Important Functions:
