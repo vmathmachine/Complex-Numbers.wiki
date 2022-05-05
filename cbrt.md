@@ -14,13 +14,13 @@ Similar to how every number has 2 square roots (except 0, it just has 0), every 
 
 Unlike with the square root (where both roots were arithmetic opposites), the pattern here isn't as obvious.  However, there is a pattern, and it's more visible if we show them in polar notation (with the angles in degrees between 0 and 360 just to make it more clear):
 
-∛(1∠0) = 1∠0, 1∠120, 1∠240
+∛(1∠0) = 1∠0°, 1∠120°, 1∠240°
 
-∛(8∠180) = 2∠60, 2∠180, 2∠300
+∛(8∠180) = 2∠60°, 2∠180°, 2∠300°
 
-∛(27∠90) = 3∠30, 3∠270, 3∠350
+∛(27∠90) = 3∠30°, 3∠270°, 3∠350°
 
-∛(√(125)∠79.70) = √(5)∠26.57, √(5)∠146.57, √(5)∠266.57
+∛(√(125)∠79.70°) = √(5)∠26.57°, √(5)∠146.57°, √(5)∠266.57°
 
 All 3 cube roots are 120° from each other.
 
@@ -53,11 +53,13 @@ So, with that, you might be expecting some sort of clever trick for cube roots a
 
 Yup!  That's right!  There's no way to simplify it!  We convert to polar, cube root it, then convert back to rectangular.  There's literally no way to simplify any further.
 
-This is what is known as "Casus Irreducilibis", which the astute among you might know means "irreducible case".  It's been known since antiquity that, while you can split an angle in half using a compass and straightedge, the only way to split an angle in thirds is to measure the angle, then measure a third the angle.  In a similar sense, there's no special trick to compute the cosine and sine of 1/3 an angle like there is 1/2.  You literally just compute the angle, split it in thirds, then compute the cosine and sine.  There's no square roots or cube roots or division or even modulo trick you can use to arrive at that result.
+This is what is known as "Casus Irreducilibis", which the astute among you might infer means "irreducible case".  It's been known since antiquity that, while you can split an angle in half using a compass and straightedge, the only way to split an angle in thirds is to measure the angle, then measure a third the angle.  In a similar sense, there's no special trick to compute the cosine and sine of 1/3 an angle like there is 1/2.  You literally just compute the angle with the arc tangent, divide by 3, then compute the cosine and sine.  There's no square roots or cube roots or division or any other trick you can use to arrive at that result.
 
-In fact, here's the kicker, the most computationally efficient way to calculate cos(θ/3) and sin(θ/3), assuming you already know cos(θ) and sin(θ), is to use Newton's method (or a similar approximation) to find ∛(cos(θ)+sin(θ)i), then take the real and imaginary parts.  That's it.  So the best way of computing the cube root is to compute the cube root.  That's why it's an irreducible case.
+In fact, here's the kicker, the most computationally efficient way to calculate cos(θ/3) and sin(θ/3), assuming you already know cos(θ) and sin(θ), is to use Newton's method (or a similar approximation) to find ∛(cos(θ)+sin(θ)i), then take the real and imaginary parts.  That's it.  So the best way of computing the cube root is to compute the cube root.  Hence why it's an irreducible case.
 
-So, "wait", you might be wondering, "why don't we use Newton's method to compute the cube root, then?"  Well, that's a good question.  It's also for the same reason we don't save one sqrt and one division and compute the square root with Newton's method: Java isn't low level enough.  Floating point arithmetic operations are built into the ALU of most computers by default.  In order to implement Newton's method in such a way that the computed result is faster and more accurate than anything you could get with the built-in trigonometric functions in the ALU, you'd have to do so in a very low-level language.  Java isn't low-level, so we're better off using trigonometry.
+"So, wait", you might be wondering, "why don't we use Newton's method to compute the cube root, then?"  Well, that's a good question.  It's also for the same reason we don't save one `Math.sqrt` and compute the square root with Newton's method: Java isn't low level enough.  Floating point arithmetic operations are built into the ALU (Arithmetic Logic Unit) of most computers by default.  In order to implement Newton's method in such a way that the computed result is both faster (or even as fast) and just as accurate as anything you could get with the built-in trigonometric functions in the ALU, you'd have to do some very low-level programming stuff.  Java isn't low-level, so we're better off using trigonometry.
+
+It should also be noted that the third root isn't unique in this feature.  The fifth root, sixth root, seventh root, ninth root, tenth root, eleventh root, and so on are all like this.  None of them can just be rewritten as an arithmetic expression with radicals thrown in, like we could with the square root.  In fact, the only time the n-th roots of complex numbers *do* have a fancy expression, are when n is a power of 2.  That's because the 4th root is the square root of the square root, the 8th root is the square root of the 4th root, the 16th root is the square root of the 8th root, and so on.  All other n-th roots can really only be written by converting to polar, splitting the angle, then converting back to rectangular (or, again, with something like Newton's method).  But keep in mind, this isn't necessarily a bad thing.  This isn't a terribly inefficient way of calculating roots.  In fact, by the time you hit the 16th root, it's actually computationally easier to do it *this way* than it is to repeatedly take square roots.  It might even be more efficient for 8th roots, I have yet to rigorously test it.
 
 ## Special Cases:
 
