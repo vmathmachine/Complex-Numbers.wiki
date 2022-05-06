@@ -39,7 +39,7 @@ That's kind of how it has to be.  If you make a special case for negative number
 
 However, just to give you the option, I've implemented a public, static, boolean variable within the Complex class:
 
-cbrt_Option
+`cbrt_Option`
 
 When this field is false, the cube root will continue to return the principal cube root.  However, when this field is true, the cube root will make a special case and evaluate the cube root of a negative real as a negative real, but evaluate the cube root of all other numbers as the principal value.  This field is toggleable since both modes have their pros and cons.  False is easier to work with if you actually end up needing to use the cube root.  True, however, provides more consistency with definitions for real numbers.
 
