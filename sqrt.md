@@ -85,7 +85,7 @@ sin(atan2(y,x)) = y/√(x²+y²)
 
 that means:
 
-cos(atan2(y,x)/2) = √(( x/√(x²+y²) + 1)/2) = √((√(x²+y²)+x)/2) / ∜(x²+y²)
+cos(atan2(y,x)/2) = √(( 1 + x/√(x²+y²) )/2) = √((√(x²+y²)+x)/2) / ∜(x²+y²)
 
 sin(atan2(y,x)/2) = csgn(atan2(y/x))\*√(( 1 - x/√(x²+y²) )/2) = csgn(y)\*√((√(x²+y²)-x)/2) / ∜(x²+y²)
 
