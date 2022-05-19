@@ -71,9 +71,9 @@ x+yi = √(x²+y²) ∠ atan2(y,x)
 
 According to half-angle formulas,
 
-cos(θ/2) = √((1+cos(θ))/2)
+cos(θ/2) = √((1+cosθ)/2)
 
-sin(θ/2) = csgn(θ)\*√((1-cos(θ))/2)
+sin(θ/2) = csgn(θ)\*√((1-cosθ)/2)
 
 (Assuming -π < θ ≤ π, with csgn(θ) being 1 if θ ≥ 0 and -1 if θ < 0)
 
