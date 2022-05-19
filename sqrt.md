@@ -137,9 +137,9 @@ Using the algorithm, we in theory get a real part of √((1E17+5E-22+(-1E17))/2)
 
 Of course, that's not what the computer actually does.  Like I said, the absolute value will only be stored as 1E17.  The real part will be computed as √((1E17+(-1E17))/2) = 0, and the imaginary part will be computed as 1E17/(2\*0) = ∞.  And we get an incorrect answer of 0+∞i.
 
-How do we solve this?  Well, for starters, we have to address that this can only ever be an issue if the real part is negative.  I'd explain why, but I honestly think it'd be more effective to look back at the calculations and analyze what would happen if the real part was positive.  Remember, the absolute value is always positive!
+How do we solve this?  Well, for starters, we have to address that this can only ever be an issue if the real part is negative.  That's because u is calculated by adding the absolute value to the real part (then doing some other stuff).  Our issue arises because we added a large positive number to a large negative number, resulting in underflow.  The same issue cannot happen if we add two positive numbers, and since the absolute value is always positive, this means this issue can only happen if the real part is negative.
 
-With that said, there's a simple fix.  Whenever the real part is negative, we ask the computer, "hey, instead of finding u, then solving for v with division, could you find v, then solve for u with division?".  Watch how that effects our previous example:
+With that said, there's a simple fix.  Whenever the real part is negative, we ask the computer, "hey, instead of finding u, then solving for v with division, could you find v, then solve for u with division?".  Watch how that affects our previous example:
 
 v = csgn(0.01)\*√((|-1E17+0.01i|-(-1E17))/2) = 1\*√((1E17+1E17)/2) = √(1E17) = 3.16227766E27
 
