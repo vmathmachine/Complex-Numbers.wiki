@@ -87,9 +87,9 @@ that means:
 
 cos(atan2(y,x)/2) = √(( 1 + x/√(x²+y²) )/2) = √((√(x²+y²)+x)/2) / ∜(x²+y²)
 
-sin(atan2(y,x)/2) = csgn(atan2(y/x))\*√(( 1 - x/√(x²+y²) )/2) = csgn(y)\*√((√(x²+y²)-x)/2) / ∜(x²+y²)
+sin(atan2(y,x)/2) = csgn(atan2(y,x))\*√(( 1 - x/√(x²+y²) )/2) = csgn(y)\*√((√(x²+y²)-x)/2) / ∜(x²+y²)
 
-(Feel free to ponder on the csgn part to make sure it makes sense.  Keep in mind, -π ≤ atan2(y/x) < π)
+(Feel free to ponder on the csgn part to make sure it makes sense.  Keep in mind, -π ≤ atan2(y,x) < π)
 
 √(x+yi) = ∜(x²+y²) \* (cos(atan2(y,x)/2) + i\*sin(atan2(y,x)/2))
 
