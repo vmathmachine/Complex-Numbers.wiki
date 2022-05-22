@@ -2,8 +2,6 @@ The Complex class is the main component of the Complex Number Library.
 
 It is a subclass of the class `Mafs`, which in itself is a static subclass of `java.lang.Object`.
 
-It is a superclass of the static class `Cpx`.
-
 Each instance of `Complex` has two attributes, `re` and `im` (representing the real and imaginary parts).  Both are of the primitive type `double` (double floating point).  The `Complex` class inherits fields and methods from `Mafs` to make it easier to program.
 
 To read my official documentation on the fields and methods in `Complex`, please see the reference javadocs included with the Complex Number Library. You can access these by opening Processing, then at the top of the window, click Help -> Libraries Reference -> Complex Numbers (assuming you have the Complex Number Library downloaded). Then, from there, press the link to "Complex". You do not need an internet connection for this to work. :) Alternatively, if you want to access them manually, you can simply go into your Processing sketchbook folder, then open libraries -> ComplexNumberLibrary -> reference -> complexnumbers -> Complex.html.
