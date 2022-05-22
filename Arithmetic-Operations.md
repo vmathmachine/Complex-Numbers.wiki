@@ -108,6 +108,6 @@ The add, sub, mul, and div functions are also defined within the Cpx class, this
 
 `Cpx` also has variations of `add` and `mul` with unlimited inputs.  Since addition and multiplication are commutative and associative, the library makes use of varargs to allow for an unlimited input `add` and `mul` function, so the user doesn't have to chain together a long series of `add`s and `mul`s.
 
-Both functions can take any number of inputs, provided there are at least 2.  Only 0 or 1 of the inputs can be doubles, the rest have to be `Complex`es.  If you want to add / multiply more doubles, simply have a parameter equal "a+b+c+..." or "a\*b\*c\*...".  In addition, if there is a `double` input, it must be the first parameter.  Unless there are 2 or 3 parameters, in which case it can also be the last parameter.  This is because varargs in java have to be the last parameter.
+Both functions can take any number of inputs, provided there are at least 2.  Only 0 or 1 of the inputs can be doubles, the rest have to be `Complex`es.  If you want to add / multiply more doubles, simply have a parameter equal "a+b+c+..." or "a\*b\*c\*...".  As well, if there is a `double` input, it must be the first parameter.  Unless there are 2 or 3 parameters, in which case it can also be the last parameter.  This is because varargs in java have to be the last parameter.
 
 The unlimited input add and multiply work simply by adding / multiplying the first 2 parameters, then repeatedly adding / multiplying that product by the remaining parameters.
