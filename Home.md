@@ -6,7 +6,7 @@ In this wiki, I provide explanations and documentation for how my complex number
 
 There are 4 classes in this library.
 
-Mafs (no article yet) extends java.lang.Object
+[Mafs](https://github.com/vmathmachine/Complex-Numbers/wiki/Mafs-(class)) extends java.lang.Object
 
 [Complex](https://github.com/vmathmachine/Complex-Numbers/wiki/Complex-(class)) extends Mafs
 
@@ -20,7 +20,7 @@ Technically, there's also a fifth class: ComplexNumbers.  But, it's really just 
 
 Each class has its own set of features:
 
-[Mafs](https://github.com/vmathmachine/Complex-Numbers/wiki/List-of-Fields-and-Methods-in-%22Mafs%22) contains some math features (mostly just stuff for doubles) that help the complex numbers do what they need to.  It also contains some fundamental math constants.
+Mafs contains some math features (mostly just stuff for doubles) that help the complex numbers do what they need to.  It also contains some fundamental math constants.
 
 [Complex](https://github.com/vmathmachine/Complex-Numbers/wiki/List-of-Fields-and-Methods-in-%22Complex%22) contains the actual Complex Number object, as well as all built in functions, such as string conversion, copy constructors, set functions, and of course complex number math.
 
