@@ -16,7 +16,7 @@ Two functions were created for the sole purpose of string conversion.  One casts
 
 ### Sign Based Functions
 
-The `sgn` and `csgn` functions were created mostly for the utility of the complex number library.  The sgn function is officially defined to return 1 if the input is +, -1 if it's -, 0 if it's 0.  The csgn function returns 1 if the input is >=0, -1 if it's <0.  These functions are also defined in the `Complex` class, where their inputs are complex rather than real, but those are a bit more complicated.
+The `sgn` and `csgn` functions were created mostly for the utility of the complex number library.  The [sgn](https://en.wikipedia.org/wiki/Sign_function) function is officially defined to return 1 if the input is +, -1 if it's -, 0 if it's 0.  The csgn function returns 1 if the input is >=0, -1 if it's <0.  These functions are also defined in the `Complex` class, where their inputs are complex rather than real, but those are a bit more complicated.
 
 ### Trigonometry
 
