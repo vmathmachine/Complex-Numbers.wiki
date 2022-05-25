@@ -69,7 +69,7 @@ I plan on making the code for the polygamma reflector function better organized.
 
 The factorial function might start throwing an ArithmeticException when the input is negative.  Or it might not, since returning the maximum long integer guarantees that division by it will always result in zero, unless the numerator is either the maximum long integer, or it's a floating point.
 
-I'm probably going to have to make the loggamma, digamma, and polygamma functions more accurate...somehow.  If you try adding the Mascheroni constant to digamma(1), you don't get 0, even though you really, really, really should.  This kinda diminishes most of the purpose of the digamma function if adding GAMMA to it doesn't return the harmonic sum up to that point, it just returns something kinda close to it.
+I'm probably going to have to make the loggamma, digamma, and polygamma functions more accurate...somehow.  If you try adding the Mascheroni constant to digamma(1), you don't get 0, even though you really, really, really should.  This kinda diminishes most of the purpose of the digamma function if adding `GAMMA` to it doesn't return the harmonic sum up to that point, it just returns something kinda close to it.
 
 Part of the solution to the aforementioned problem might to be to add more Bernoulli numbers.  That might make things easier for those of you using this to develop extreme math algorithms.  All three of you.  Or, the solution might actually to loop through fewer Bernoulli numbers.  Technically, the Stirling approximation diverges eventually, since the Bernoulli numbers B_n go up at a rate of O(n!/(2π)^n), it just takes them a while to actually start increasing.  And by B_14, we've already reached the point where they start increasing.
 
