@@ -61,3 +61,42 @@ There are two Dawson functions.  One that's the error function times e^x², the 
 The cumulative distribution function, denoted Φ(x), computes the area under the normal bell curve from -∞ to x, without any stretching, scaling, or translating.
 
 The Faddeeva function is equal to erfcx(-ix).  The output is complex valued for most real inputs.  I don't know what this function is used for, but it's here anyway.
+
+
+## Other:
+
+I plan on making the code for the polygamma reflector function better organized.  Simply because I wrote that code a long time ago, and can't *really* understand what's going on in it.  The only reason I didn't organize it before submitting this library is because it requires computing the n-th derivative of the cotangent, which is quite a hefty bit of work.  And to reorganize it would require looking through the notebooks of math work I have, find which one(s) have that particular calculation in it, and try to reverse engineer how the algorithm I'd see got me to that code result.  Then make sure there aren't any exceptions...
+
+The factorial function might start throwing an ArithmeticException when the input is negative.  Or it might not, since returning the maximum long integer guarantees that division by it will always result in zero, unless the numerator is either the maximum long integer, or it's a floating point.
+
+I'm probably going to have to make the loggamma, digamma, and polygamma functions more accurate...somehow.  If you try adding the Mascheroni constant to digamma(1), you don't get 0, even though you really, really, really should.  This kinda diminishes most of the purpose of the digamma function if adding GAMMA to it doesn't return the harmonic sum up to that point, it just returns something kinda close to it.
+
+Part of the solution to the aforementioned problem might to be to add more Bernoulli numbers.  That might make things easier for those of you using this to develop extreme math algorithms.  All three of you.  Or, the solution might actually to loop through fewer Bernoulli numbers.  Technically, the Stirling approximation diverges eventually, since the Bernoulli numbers B_n go up at a rate of O(n!/(2π)^n), it just takes them a while to actually start increasing.  And by B_14, we've already reached the point where they start increasing.
+
+Speaking of Bernoulli numbers, I might also add the Bernoulli polynomials to the library.  You might end up using them, and also they will come in handy when computing the polylogarithms.  Which should probably come around in update 1.3.0? After the error functions in 1.1, and the Riemann zeta functions in 1.2.  I think.  They're not anything big, but they do allow you to compute the K function and Barnes G function, which were both things I wanted to add with the gamma functions, but I couldn't, because I needed to add polylogarithms first!  Polylogarithms are a requisite to calculate the Barnes G function.
+
+Also, possibly in an upcoming patch, I might have to change `Bernoulli` to either `bernoulli` or `BERNOULLI`.  Depending on if I plan on making it a constant array.  I mean, making an array final doesn't prevent people from editing it, it just prevents them from changing its size.  For that reason, I might even have to change it to be a private data member and add a getter function to access them.
+
+## Possible future updates:
+
+As of right now, my plans are:
+
+1.1.0: Add the error function and related functions
+1.2.0: Add the Riemann zeta function and related functions
+1.3.0: Add the polylogarithms, the Clausen functions, the K-Function, and the Barnes G-Function
+1.4.0: Add exponential integrals
+1.5.0: Add elliptic integrals (complete and incomplete, the incomplete Π probably not included)
+
+1.6.0: Add Bessel functions?  (Included Airy functions)
+1.7.0: Add the incomplete gamma function?  And the incomplete beta function?
+1.8.0: Add the Hurwitz zeta function?
+1.9.0: Add the Lambert W function?
+1.10.0: Add inverse elliptic functions?  And the elliptic Π function?  I have no idea when that function will be ready.  Possibly earlier than this, possibly later.
+1.11.0: The hypergeometric functions?  I guess?  If I do make this, it'll only be 2F1, since none of the other hypergeometric functions are well documented.
+1.12.0: The scorer's functions?  I guess?  I don't know.
+
+Honestly, I have no idea when any of these will be ready past 1.5.  To be completely honest, I have no idea how long I plan on releasing updates for this library, at some point I might just give up and decide I have enough functions to be whole.  Or I might decide using what I have here to develop a Complex Matrix library might be much more worth my time.  I already have the Matrix Library started and understand the algorithms.  That said, I should at least be able to make it up to elliptic integrals, update 1.5.0.
+
+You can find more info about these functions and others at [the official Wikipedia list of functions with their own name](https://en.wikipedia.org/wiki/List_of_mathematical_functions).
+
+Before someone asks, no, I will not make tetration.  Trust me, tetration is extremely difficult.  Extremely, extremely difficult.  If I ever end up doing tetration, it'll probably be for only a few bases, unless someone pays me a bunch of money to do all the math no one else seems to care to do to make it work for all bases.  Which, who can blame them?  Tetration has pretty much no application whatsoever.  And pentation is even more useless, and I'd only do that if someone paid me a LOT of money.  Because while tetration is really only hard if the power is a non-integer, pentation is hard if the base OR power is a non-integer.  When the base is a non-integer, you have to use all the hard math it took just to perform tetration on non-integers, and when the power is a non-integer, you have to invent even MORE math to make the derivatives continuous.  Sextation is even harder, since you have to invent even more math piled onto the pentation math, and so on and so forth.  And most bases have an overflow for nearly all powers.  And, on top of all this, complex number inputs!!!
