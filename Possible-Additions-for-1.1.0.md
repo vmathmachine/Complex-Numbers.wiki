@@ -82,17 +82,29 @@ Also, possibly in an upcoming patch, I might have to change `Bernoulli` to eithe
 As of right now, my plans are:
 
 1.1.0: Add the error function and related functions
+
 1.2.0: Add the Riemann zeta function and related functions
+
 1.3.0: Add the polylogarithms, the Clausen functions, the K-Function, and the Barnes G-Function
+
 1.4.0: Add exponential integrals
+
 1.5.0: Add elliptic integrals (complete and incomplete, the incomplete Π probably not included)
 
+***
+
 1.6.0: Add Bessel functions?  (Included Airy functions)
+
 1.7.0: Add the incomplete gamma function?  And the incomplete beta function?
+
 1.8.0: Add the Hurwitz zeta function?
+
 1.9.0: Add the Lambert W function?
+
 1.10.0: Add inverse elliptic functions?  And the elliptic Π function?  I have no idea when that function will be ready.  Possibly earlier than this, possibly later.
+
 1.11.0: The hypergeometric functions?  I guess?  If I do make this, it'll only be 2F1, since none of the other hypergeometric functions are well documented.
+
 1.12.0: The scorer's functions?  I guess?  I don't know.
 
 Honestly, I have no idea when any of these will be ready past 1.5.  To be completely honest, I have no idea how long I plan on releasing updates for this library, at some point I might just give up and decide I have enough functions to be whole.  Or I might decide using what I have here to develop a Complex Matrix library might be much more worth my time.  I already have the Matrix Library started and understand the algorithms.  That said, I should at least be able to make it up to elliptic integrals, update 1.5.0.
