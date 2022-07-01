@@ -16,6 +16,12 @@ So you can more easily cube doubles.
 
 Computes the sine and cosine simultaneously.  This might be added because both cos and sin require computing sin(re), cos(re), sinh(im), and cosh(im).  If you compute the cosine and sine of a complex number, you compute each of those values twice.  So why not create a function that computes those values once, then uses them to compute the complex cosine and sine simultaneously?
 
+**double ulpMin()**
+
+**double ulpMax()**
+
+Computes the ulp (unit in the last place) for a given complex number.  For real numbers, the ulp is essentially the smallest positive number you can add to the inputted number and still get a different number.  If you add anything smaller, the difference won't be recognized.  Ulps are always powers of 2.  For complex numbers, there are 2 ways to compute the ulp: either take the ulp of the maximum of the real and imaginary components, or take the ulp of the minimum of said components.  If a number is at least as big as the former, adding it to the input is guaranteed to yield a different number.  If a number is smaller than the latter, adding it to the input is guaranteed to yield the same number.  Both the real and imaginary parts usually have different levels of precision, thus they usually have different ulps, thus there must be two different ulp functions.  If you're wondering why I don't just have ulpReal and ulpImag, the answer is because that could be easily compressed in one line (Math.ulp(z.re), Math.ulp(z.im)), whereas the min and max ulp are much more complicated to compress (Math.ulp(Math.max(Math.abs(z.re), Math.abs(z.im))), Math.ulp(Math.min(Math.abs(z.re), Math.abs(z.im)))).
+
 ## In Cpx2:
 
 The main additions to Cpx2 will be for functions related to the error function.  To make a long story short: They're helpful functions for certain calculus problems.  I was originally going to add some stuff about how stupid the definitions are of the error functions and all the illogical steps made in their conception, but I'm just going to save that for the article on the functions themselves, when this update is released.  To avoid confusion, I'm going to lie and pretend that the erf function is the integral of e^-x², instead of 2/√(π)\*e^-x².
@@ -62,20 +68,25 @@ The cumulative distribution function, denoted Φ(x), computes the area under the
 
 The Faddeeva function is equal to erfcx(-ix).  The output is complex valued for most real inputs.  I don't know what this function is used for, but it's here anyway.
 
+The error functions have already been written, and appear to be very accurate for all inputs I throw at it.  The inverse error functions haven't been written yet.  I made a prototype of the inverse error function before, but it hasn't been RIGOROUSLY tested yet.  Also, the current implementation of the error function may change.  Because the current implementation I have takes 45 iterations to converge, and I'm looking into seeing if there are any more efficient algorithms.
 
 ## Other:
 
 I plan on making the code for the polygamma reflector function better organized.  Simply because I wrote that code a long time ago, and can't *really* understand what's going on in it.  The only reason I didn't organize it before submitting this library is because it requires computing the n-th derivative of the cotangent, which is quite a hefty bit of work.  And to reorganize it would require looking through the notebooks of math work I have, find which one(s) have that particular calculation in it, and try to reverse engineer how the algorithm I'd see got me to that code result.  Then make sure there aren't any exceptions...
 
-The factorial function might start throwing an ArithmeticException when the input is negative.  Or it might not, since returning the maximum long integer guarantees that division by it will always result in zero, unless the numerator is either the maximum long integer, or it's a floating point.
+The factorial(int) function might start throwing an ArithmeticException when the input is negative.  Or it might not, since returning the maximum long integer guarantees that division by it will always result in zero, unless the numerator is either the maximum long integer, or it's a floating point.
 
 I'm probably going to have to make the loggamma, digamma, and polygamma functions more accurate...somehow.  If you try adding the Mascheroni constant to digamma(1), you don't get 0, even though you really, really, really should.  This kinda diminishes most of the purpose of the digamma function if adding `GAMMA` to it doesn't return the harmonic sum up to that point, it just returns something kinda close to it.
 
-Part of the solution to the aforementioned problem might to be to add more Bernoulli numbers.  That might make things easier for those of you using this to develop extreme math algorithms.  All three of you.  Or, the solution might actually to loop through fewer Bernoulli numbers.  Technically, the Stirling approximation diverges eventually, since the Bernoulli numbers B_n go up at a rate of O(n!/(2π)^n), it just takes them a while to actually start increasing.  And by B_14, we've already reached the point where they start increasing.
+Part of the solution to the aforementioned problem might to be to add more Bernoulli numbers.  That might make things easier for those of you using this to develop extreme math algorithms.  All three of you.  Or, the solution might actually be to loop through fewer Bernoulli numbers.  Technically, the Stirling approximation diverges eventually, since the Bernoulli numbers B_n go up at a rate of O(n!/(2π)^n), it just takes them a while to actually start increasing.  And by B_14, we've already reached the point where they start increasing.
 
 Speaking of Bernoulli numbers, I might also add the Bernoulli polynomials to the library.  You might end up using them, and also they will come in handy when computing the polylogarithms.  Which should probably come around in update 1.3.0? After the error functions in 1.1, and the Riemann zeta functions in 1.2.  I think.  They're not anything big, but they do allow you to compute the K function and Barnes G function, which were both things I wanted to add with the gamma functions, but I couldn't, because I needed to add polylogarithms first!  Polylogarithms are a requisite to calculate the Barnes G function.
 
 Also, possibly in an upcoming patch, I might have to change `Bernoulli` to either `bernoulli` or `BERNOULLI`.  Depending on if I plan on making it a constant array.  I mean, making an array final doesn't prevent people from editing it, it just prevents them from changing its size.  For that reason, I might even have to change it to be a private data member and add a getter function to access them.
+
+Something else that'll have to come out in an upcoming patch (or the 1.1 update) is a bug fix.  It appears that if you feed exactly one input into the logSum function, the result will always be 0.  It's supposed to be the logarithm of that one input, but instead it's 0.  This is a minor oversight, and can be easily fixed.
+
+I might also (possibly?) have to make the gamma function more accurate.  It uses the Lanczos approximation, which is pretty good.  But it appears to be way off for certain values.  For instance, gamma(new Complex(9.9375)) is off by 13 ulps.  If I were to fix this, I'd have to learn how to generate Lanczos coefficients (you caught me, I stole the coefficients currently in use from Wikipedia) to a suitable accuracy.  For some reason, every time I try doing it, the coefficients are way off.  Then again, that was a while ago, before I knew how to use BigDecimal numbers, so I might as well give it another shot.
 
 ## Possible future updates:
 
