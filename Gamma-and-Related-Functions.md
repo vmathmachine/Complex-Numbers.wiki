@@ -97,7 +97,7 @@ We can also use this to define the factorial of all negative integers.  Though t
 
 Thus, the factorial of all negative integers is either ±∞ or undefined.
 
-But how do we find the factorial of non-integers?  Well, that's a good question.  To make a long story short, we just do.  But if that's not a satisfying explanation for you, consider the following.  There's another pattern that the factorial creates.  Consider the factorial of a really large number.  Say, one googol.
+But how do we find the factorial of non-integers?  Well, that's a good question.  To make a long story short, we just do.  But if that's not a satisfying explanation for you, consider the following.  There's another pattern that the factorial creates.  Consider the factorial of a really large number.  Say, googol (1 followed by 100 0s; 10^100).
 
 googol! = 1\*2\*3\*4\*5\*...\*googol
 
