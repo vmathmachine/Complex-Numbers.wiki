@@ -18,7 +18,7 @@ To read my official documentation on the fields and methods in Complex, please s
 
 ### External Constructors
 
-`zero`, `one`, `mOne`, and `two` construct instances of those numbers.  `complex(double)` constructs a real number, `iTimes(double)` constructs an imaginary number.  `complex(String)` casts a string to a complex number.  It'll still work even if the number is formatted weird, like "2.000E1".  If the cast fails, it'll construct NaN+NaNi.  `polar` constructs a complex number in polar notation.  `str` casts a complex number back to a string.
+`zero`, `one`, `mOne`, and `two` construct instances of 0+0i, 1+0i, -1+0i, and 2+0i respectively.  `complex(double)` constructs a real number, `iTimes(double)` constructs an imaginary number.  `complex(String)` casts a string to a complex number.  It'll still work even if the number is formatted weird, like "2.000E1".  If the cast fails, it'll construct NaN+NaNi.  `polar` constructs a complex number in polar notation.  `str` casts a complex number back to a string.
 
 ### Complex Parts
 
@@ -32,11 +32,11 @@ The `neg` function is also implemented in this section.  It returns a negated co
 
 ### Reciprocal, Square Root, and Other Important Functions
 
-`inv` takes the reciprocal, details [here](https://github.com/vmathmachine/Complex-Numbers/wiki/inv).  `sq` and `cub` find the square and cube.  `sqrt` computes the (principal) square root, details [here](https://github.com/vmathmachine/Complex-Numbers/wiki/sqrt).  `cbrt` computes the cube root, details [here](https://github.com/vmathmachine/Complex-Numbers/wiki/cbrt).  `exp` computes e raised to the power of the instance, equal to exp(re)*(cos(im)+i*sin(im)). `ln` and `log` compute the (principal) natural logarithm, equal to ln|this|+i*arg(this).  `log10` computes the base 10 logarithm. `pow` raises a complex number to a power. There are 3 variations: one for an integer exponent (which uses exponentiation by squaring), one for a double exponent, and one for a complex exponent.
+`inv` takes the reciprocal, details [here](https://github.com/vmathmachine/Complex-Numbers/wiki/inv).  `sq` and `cub` find the square and cube.  `sqrt` computes the (principal) square root, details [here](https://github.com/vmathmachine/Complex-Numbers/wiki/sqrt).  `cbrt` computes the cube root, details [here](https://github.com/vmathmachine/Complex-Numbers/wiki/cbrt).  `exp` computes e raised to the power of the instance, equal to exp(re)\*(cos(im)+i\*sin(im)). `ln` and `log` compute the (principal) natural logarithm, equal to ln|this|+i\*arg(this).  `log10` computes the base 10 logarithm. `pow` raises a complex number to a power. There are 3 variations: one for an integer exponent (which uses exponentiation by squaring), one for a double exponent, and one for a complex exponent.
 
 ### Trigonometry
 
-The trigonometric functions are all explained in [this wiki page](https://github.com/vmathmachine/Complex-Numbers/wiki/Trig-&-Hyp-Functions).  Unlike in `Complex`, however, `Cpx` also has the trigonometric function `gd`, which returns the Gudermannian of the input.
+The trigonometric functions are all explained in [this wiki page](https://github.com/vmathmachine/Complex-Numbers/wiki/Trig-&-Hyp-Functions).  Unlike in `Complex`, however, `Cpx` also has the trigonometric function `gd`, which returns the [Gudermannian](https://en.wikipedia.org/wiki/Gudermannian_function) of the input.
 
 ### Inverse Trigonometry
 
@@ -48,3 +48,5 @@ The inverse trigonometric functions are all explained in [this wiki page](https:
 The function `logOffset` looks at a set of complex numbers, looks at the sum of their logarithms, looks at the logarithm of their product, finds the difference, and divides it by 2πi.  The output is an `int`, because the result is always an integer.  Because that's just how logarithms work.  It does all this without performing any logarithms.
 
 The function `logSum` looks at a set of complex numbers, then returns the sum of their logarithms.  It does this only taking one logarithm.  (Technically, due to my laziness, it'll actually perform 1 extra logarithm when the product of the numbers overflows or underflows).
+
+BUG NOTIFICATION FOR VERSION 1.0: when you perform `logSum` on one complex input, it'll always return 0, when it's supposed to return the logarithm of that input.  This'll be fixed either in the next patch or in 1.1.0.  It's a very easy fix, but this is still a problem nonetheless.
