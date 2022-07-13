@@ -49,4 +49,4 @@ The function `logOffset` looks at a set of complex numbers, looks at the sum of 
 
 The function `logSum` looks at a set of complex numbers, then returns the sum of their logarithms.  It does this only taking one logarithm.  (Technically, due to my laziness, it'll actually perform 1 extra logarithm when the product of the numbers overflows or underflows).
 
-BUG NOTIFICATION FOR VERSION 1.0: when you perform `logSum` on one complex input, it'll always return 0, when it's supposed to return the logarithm of that input.  This'll be fixed either in the next patch or in 1.1.0.  It's a very easy fix, but this is still a problem nonetheless.
+<u>BUG NOTIFICATION FOR VERSION 1.0</u>: when you perform `logSum` on one complex input, it'll always return 0, when it's supposed to return the logarithm of that input.  This'll be fixed either in the next patch or in 1.1.0.  It's a very easy fix, but this is still a problem nonetheless.
