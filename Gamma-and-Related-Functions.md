@@ -118,7 +118,7 @@ for all sufficiently large values of x.
 
 If we extend that pattern to hold regardless of if n is an integer, we can define the factorial for non-integers.  For instance, (googol+1/2)! ≈ googol! \* √(googol).  Again, this isn't exact, but it's pretty close.  If we could somehow do enough multiplication to compute the factorial of googol, then using this expression, we could get a value for (googol+0.5)! that's accurate to the first 99 digits.  And if we calculated the factorial of googolplex, we could use (googolplex+1/2)! ≈ googolplex! \* √(googolplex) to obtain an approximation for that factorial accurate to the first googol digits, which is very impressive.
 
-So this lets us (approximately) calculate the factorial of non-integers...but only if the input is very very large.  How can we use this to calculate the factorial of 1/2?  Well, observe:
+So this lets us (approximately) calculate the factorial of non-integers...but only for large non-integers.  How can we use this to calculate the factorial of 1/2?  Well, observe:
 
 If n! = (n-1)!\*n, that means (n-1)! = n!/n, which means n! = (n+1)!/(n+1)
 
