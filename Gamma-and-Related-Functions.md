@@ -118,7 +118,7 @@ for all sufficiently large values of x.
 
 If we extend that pattern to hold regardless of if n is an integer, we can define the factorial for non-integers.  For instance, (googol+1/2)! ≈ googol! \* √(googol).  Again, this isn't exact, but it's pretty close.  If we could somehow do enough multiplication to compute the factorial of googol, then using this expression, we could get a value for (googol+0.5)! that's accurate to the first 99 digits.  And if we calculated the factorial of googolplex, we could use (googolplex+1/2)! ≈ googolplex! \* √(googolplex) to obtain an approximation for that factorial accurate to the first googol digits, which is very impressive.
 
-So this lets us (approximately) calculate the factorial of non-integers...but only for large non-integers.  How can we use this to calculate the factorial of 1/2?  Well, observe:
+So this lets us (approximately) calculate the factorial of non-integers...but only for large non-integers.  How can we use this to calculate the factorial of, say, 1/2?  Well, observe:
 
 If n! = (n-1)!\*n, that means (n-1)! = n!/n, which means n! = (n+1)!/(n+1)
 
@@ -156,7 +156,7 @@ n! = lim W->∞ 1\*2\*3\*4\*5\*...\*W \* W^n / ((n+1)(n+2)(n+3)...(n+W-2)(n+W-1)
 
 This even works for integers, surprisingly:
 
-3! = lim W->∞ 1\*2\*3\*4\*5\*...\*W \* W^3 / (4\*5\*6\*7\*8\*...\*(W-3)(W-2)(W-1)W(w+1)(W+2)(W+3))
+3! = lim W->∞ 1\*2\*3\*4\*5\*6\*7\*8\*...\*W \* W^3 / (4\*5\*6\*7\*8\*...\*(W-3)(W-2)(W-1)W(w+1)(W+2)(W+3))
 
 If you cancel out the numerator and denominator, we get
 
@@ -245,7 +245,7 @@ The trigamma function obeys the relation:
 
 ψ₁(z+1) = ψ₁(z)-1/z²
 
-The trigamma function doesn't come up as much as the digamma function, though a lot of situations which use the digamma function could be rearranged to another problem which uses the trigamma function.  For instance, the mean amount of time needed in the infamous coupon collector's problem to finish can be calculated via the digamma function.  However, the standard deviation for that time can be calculated with the trigamma function.  In addition, for integer values of z, ψ₁(z) = π²/6 - 1/1²-1/2²-1/3²-...-1/(z-1)².  For those of you familiar with the Basel problem, this π²/6 term might seem familiar to you.  Unlike with the digamma function, which goes off to ∞ as x goes to ∞, the trigamma function goes off to 0.  Since the sum of the squares of the reciprocals of all numbers is π²/6, that term must be π²/6 for said relation to hold.  In addition, if someone wants to compute the Basel sum 1/1²+1/2²+1/3²+...+1/n², they can simply compute π²/6-ψ₁(n+1).  In this library, that would be `Math.PI*Math.PI/6-polygamma(1,new Complex(n+1)).re`.  For large values of n, this is more efficient than naively adding up the reciprocal squares up to n.
+The trigamma function doesn't come up as much as the digamma function, though a lot of situations which use the digamma function could be rearranged to another problem which uses the trigamma function.  For instance, the mean amount of time needed in the infamous coupon collector's problem to finish can be calculated via the digamma function.  However, the standard deviation for that time can be calculated with the trigamma function.  In addition, for integer values of z, ψ₁(z) = π²/6 - 1/1²-1/2²-1/3²-...-1/(z-1)².  For those of you familiar with the Basel problem, this π²/6 term might seem familiar to you.  Unlike with the digamma function, which goes off to ∞ as x goes to ∞, the trigamma function goes off to 0.  Since the sum of the squares of the reciprocals of all positive integers is π²/6, that term must be π²/6 for said relation to hold.  In addition, if someone wants to compute the Basel sum 1/1²+1/2²+1/3²+...+1/n², they can simply compute π²/6-ψ₁(n+1).  In this library, that would be `Math.PI*Math.PI/6-polygamma(1,new Complex(n+1)).re`.  For large values of n, this is more efficient than naively adding up the reciprocal squares up to n.
 
 The trigamma function shrinks at a rate of 1/z.  When you plug in ∞, you get 0.
 
