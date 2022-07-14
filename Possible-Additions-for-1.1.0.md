@@ -104,7 +104,7 @@ As of right now, my plans are:
 
 ***
 
-1.6.0: Add Bessel functions?  (Included Airy functions)
+1.6.0: Add Bessel functions?  (Including Airy functions)
 
 1.7.0: Add the incomplete gamma function?  And the incomplete beta function?
 
@@ -122,4 +122,4 @@ Honestly, I have no idea when any of these will be ready past 1.5.  To be comple
 
 You can find more info about these functions and others at [the official Wikipedia list of functions with their own name](https://en.wikipedia.org/wiki/List_of_mathematical_functions).
 
-Before someone asks, no, I will not make tetration.  Trust me, tetration is extremely difficult.  Extremely, extremely difficult.  If I ever end up doing tetration, it'll probably be for only a few bases, unless someone pays me a bunch of money to do all the math no one else seems to care to do to make it work for all bases.  Which, who can blame them?  Tetration has pretty much no application whatsoever.  And pentation is even more useless, and I'd only do that if someone paid me a LOT of money.  Because while tetration is really only hard if the power is a non-integer, pentation is hard if the base OR power is a non-integer.  When the base is a non-integer, you have to use all the hard math it took just to perform tetration on non-integers, and when the power is a non-integer, you have to invent even MORE math to make the derivatives continuous.  Sextation is even harder, since you have to invent even more math piled onto the pentation math, and so on and so forth.  And most bases have an overflow for nearly all powers.  And, on top of all this, complex number inputs!!!
+Before someone asks, no, I will not make [tetration](https://en.wikipedia.org/wiki/Tetration).  Trust me, tetration is extremely difficult.  Extremely, extremely difficult.  If I ever end up doing tetration, it'll probably be for only a few bases, unless someone pays me a bunch of money to do all the math no one else seems to care to do to make it work for all bases.  Which, who can blame them?  Tetration has pretty much no application whatsoever.  And pentation is even more useless, and I'd only do that if someone paid me a LOT of money.  Because while tetration is really only hard if the power is a non-integer, pentation is hard if the base OR power is a non-integer.  When the base is a non-integer, you have to use all the hard math it took just to perform tetration on non-integers, and when the power is a non-integer, you have to invent even MORE math to make the derivatives continuous.  Sextation is even harder, since you have to invent even more math piled onto the pentation math, and so on and so forth.  And most bases have an overflow for nearly all powers.  And, on top of all this, complex number inputs!!!
