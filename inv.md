@@ -9,8 +9,8 @@ For all other cases, it computes the inverse by dividing the complex conjugate b
 There are some special cases, however.  If the absolute square either overflows or underflows, the above formula doesn't work.
 There is an easy fix to this:
 
-inv(x+yi) = L*inv((x+yi)/L)
+inv(x+yi) = inv((x+yi)/L)/L
 
-where L is the lazy absolute value.  When the absolute square underflows, L will be small, (x+yi)/L will be normal sized, and the absolute square will be normal sized.  When the absolute square overflows, L will be large, (x+yi)/L will be normal sized, and the absolute square will be normal sized.  It's a simple yet effective solution.
+where L is the lazy absolute value.  When the absolute square underflows, L will be small, (x+yi)/L will be normal sized, and the absolute square will be normal sized.  When the absolute square overflows, L will be large, (x+yi)/L will be normal sized, and the absolute square will be normal sized.  It's a simple yet effective solution.  In later updates, however, this might be changed to multiplying by a fixed small / large exponent of 2. This would be done to save on divisions, and also to make things more accurate.
 
 If you observe the code, you might notice similar approaches are taken for the natural logarithm, the absolute value, non-integer powers, and, to a lesser extent, the [square root](https://github.com/vmathmachine/Complex-Numbers/wiki/sqrt).
