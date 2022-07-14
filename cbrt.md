@@ -49,7 +49,7 @@ If you've read the article on the square root, you saw there was an interesting 
 
 So, with that, you might be expecting some sort of clever trick for cube roots as well, right?  Well, as it so happens, the formula for the cube root is:
 
-∛(x+yi) = ∛(|x+yi|)\*(cos(arg(x+yi)/3) + sin(arg(x+yi)/3))
+∛(x+yi) = ∛(|x+yi|)\*(cos(arg(x+yi)/3) + sin(arg(x+yi)/3)i)
 
 Yup!  That's right!  There's no way to simplify it!  We convert to polar, cube root it, then convert back to rectangular.  There's literally no way to simplify any further.
 
