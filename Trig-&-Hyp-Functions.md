@@ -2,11 +2,11 @@ _If you were looking for the inverse trigonometric/hyperbolic functions, please 
 
 The 6 main trigonometric and 6 main hyperbolic functions are all implemented in this library.
 They're all public methods in the Complex class which do not alter their instance.  They each also have a
-corresponding static method in the Cpx class, where the argument is in the parentheses rather than before the period.
+corresponding `static` method in the Cpx class, where the argument is in the parentheses rather than before the period.
 
-Cosine, Sine, and Tangent (cos, sin, and tan) are all defined through their hyperbolic equivalents: cosh, sinh, and tanh.  This will likely change soon, however, due to the former being used more often than the latter.
+The Hyperbolic Cosine, Sine, and Tangent (cosh, sinh, and tanh) are all defined through their circular equivalents: cosine, sine, and tangent (cos, sin, and tan).  Yes, you can perform trig functions on complex numbers.  It matters not that the inputs can't be represented as angles, so long as all the patterns that were preserved with real numbers carry on to imaginary numbers.
 
-sec, csc, cot, sech, csch, and coth are all defined as the reciprocal of cos, sin, tan, cosh, sinh, and tanh respectively.  That is exaclty how they are defined in the code, and there's nothing else to it.
+sec, csc, cot, sech, csch, and coth are all defined as the reciprocal of cos, sin, tan, cosh, sinh, and tanh respectively.  That is exactly how they are defined in the code, and there's nothing else to it.
 
 ## Implementation:
 
@@ -24,11 +24,9 @@ As mentioned, though, there are 2 special cases.  If the input is strictly real,
 
 **Complex tan()**
 
-Returns the tangent (in radians).  The code first tests for 3 special cases, before using the default case.  In the default case, we utilize the following formula: tan(x+yi) = (sin(2x)+sinh(2y)i)/(cos(2x)+cosh(2y)).
+Returns the tangent (in radians).  The code first tests for 4 special cases, before using the default case.  In the default case, we utilize the following formula: tan(x+yi) = (sin(2x)+sinh(2y)i)/(cos(2x)+cosh(2y)).
 
-As mentioned, though, there are 3 special cases.  If the input is strictly real, we return `Mafs.tan(re)`+0i.  If the input is strictly imaginary, we return 0+`Math.tanh(im)`i.  Finally, if the imaginary part is more than 20 or less than -20, we return 0+`Mafs.sgn(im)`i.
-
-It should be noted, however, there is another special case, and it has yet to be implemented.  It occurs when the input's imaginary part is close to (but not equal to) 0, and the real part is close to or equal to an odd multiple of π/2.  In this case, the input is supposed to be some large number inversely proportional to how far we are from N*π/2+0i, but instead, it just gives ∞.
+As mentioned, though, there are 4 special cases.  If the input is strictly real, we return `Mafs.tan(re)`+0i.  If the input is strictly imaginary, we return 0+`Math.tanh(im)`i.  If the imaginary part is more than 20 or less than -20, we return 0+`Mafs.sgn(im)`i.  And the last special case, if the input is close to an odd multiple of π/2, we compute the cotangent, then return the reciprocal.  The reason for the last special case is that the denominator of the default formula underflows when the input is too close to an odd multiple of π/2, and instead of giving just a very large number (as it's supposed to), it gives ∞.  The cotangent is computed via cot(x+yi) = (sin(2x)-sinh(2y)i)/(cosh(2x)-cos(2y)).
 
 **Complex cosh()**
 
@@ -180,6 +178,8 @@ tan(x+yi) = (cos(x)sin(x) + cosh(y)sinh(y)i) / (cos²(x)cosh²(y)+sin²(x)sinh²
 sin²(x) = 1-cos²(x)
 
 tan(x+yi) = (cos(x)sin(x) + cosh(y)sinh(y)i) / (cos²(x)cosh²(y)+sinh²(y)-cos²(x)sinh²(y))
+
+tan(x+yi) = (cos(x)sin(x) + cosh(y)sinh(y)i) / (cos²(x)(cosh²(y)-sinh²(y))+sinh²(y))
 
 tan(x+yi) = (cos(x)sin(x) + cosh(y)sinh(y)i) / (cos²(x)+sinh²(y))
 
