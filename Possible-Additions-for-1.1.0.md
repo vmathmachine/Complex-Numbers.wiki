@@ -10,11 +10,17 @@ So you can more easily square doubles.
 
 So you can more easily cube doubles.
 
+**double nCr(double)**
+
+**double nPr(double)**
+
+So you can perform the permutations and combinations functions without worrying about overflow or divide by 0.
+
 ## In Complex:
 
 **Complex[] fsincos()**
 
-Computes the sine and cosine simultaneously.  This might be added because both cos and sin require computing sin(re), cos(re), sinh(im), and cosh(im).  If you compute the cosine and sine of a complex number, you compute each of those values twice.  So why not create a function that computes those values once, then uses them to compute the complex cosine and sine simultaneously?
+Computes the sine and cosine simultaneously.  This might be added because both cos and sin require computing sin(re), cos(re), sinh(im), and cosh(im). If you compute the cosine and sine of a complex number, you compute each of those values twice.  So why not create a function that computes those values once, then uses them to compute the complex cosine and sine simultaneously?
 
 **double ulpMin()**
 
@@ -26,7 +32,7 @@ Computes the ulp (unit in the last place) for a given complex number.  For real 
 
 The main additions to Cpx2 will be for functions related to the error function.  To make a long story short: They're helpful functions for certain calculus problems.  I was originally going to add some stuff about how stupid the definitions are of the error functions and all the illogical steps made in their conception, but I'm just going to save that for the article on the functions themselves, when this update is released.  To avoid confusion, I'm going to lie and pretend that the erf function is the integral of e^-x², instead of 2/√(π)\*e^-x².
 
-**Complex erf(Complex z)**
+### **Complex erf(Complex z)** (Main Addition)
 
 Computes what's known as the error function.  This function was originally conceptualized to compute the area under the bell curve.  The bell curve (μ=0, σ=1) can be plotted out by y = e^(-x²/2)/√(2π).  In order to find the area under the curve, we simply take the integral of that function.  The error function can be used for this purpose, as it computes the integral of e^-x² dx, evaluated from 0 to z.  If we scale the input by 1/√(2), and scale the output by 1/√(π), we get the area under the bell curve.  It's called the error function because calculating that area calculates the chance that there isn't an error; the chance of being within that range.
 
@@ -70,7 +76,23 @@ The Faddeeva function is equal to erfcx(-ix).  The output is complex valued for 
 
 The error functions have already been written, and appear to be very accurate for all inputs I throw at it.  The inverse error functions haven't been written yet.  I made a prototype of the inverse error function before, but it hasn't been RIGOROUSLY tested yet.  Also, the current implementation of the error function may change.  Because the current implementation I have takes 45 iterations to converge, and I'm looking into seeing if there are any more efficient algorithms.
 
+## Bug Fixes (might occur in an upcoming patch):
+
+If you feed exactly one input into the logSum function, the result will always be 0.  It's supposed to be the logarithm of that one input, but instead it's 0.  This is a minor oversight, and can be easily fixed.
+
+If you plug in the Gudermannian function for values close to an odd multiple of πi/2 OTHER THAN ±πi/2, the answer will be wrong.  This is due to an oversight, where I told the function to approximate the cosh as z±πi/2.  Instead, it should do that to z2, the computed value for the adjusted value of z MOD 2πi restricted to the range (-πi,πi].  Just like the previously mentioned bug, this is pretty easy to fix.
+
+The div function will need to be adjusted. As it is right now, when you divide a small number by a subnormal number, you get ∞. Sometimes this is right, sometimes it's wrong. What it's doing is computing the reciprocal of the subnormal number (Infinity) and multiplying by that small number. I didn't see this as a problem to get worked up over, at first. However, I currently want the `Complex` class to uphold a specific relationship with doubles. Namely, any equation with doubles as the inputs should yield the exact same result if real-valued Complex numbers are the inputs, except when the former yields undefined (i.e. sqrt(-1) vs. sqrt(-1+0i)). In order to preserve this property, I must fix this bug.
+
+Possibly in an upcoming patch, I might have to change `Bernoulli` to either `bernoulli` or `BERNOULLI`.  Depending on if I plan on making it a constant array.  I mean, making an array final doesn't prevent people from editing it, it just prevents them from changing its size.  For that reason, I might even have to change it to be a private data member and add a getter function to access them.
+
+Cube roots are not as accurate as they should be. When you take the cube of 2+i, you get 2+11i. However, if you take the cube root of 2+11i, you get 2+1.0000000000000002i, or 2+(1+2^-52)i. IEEE 754 specification requires that the result of any non-transcendental function be off from the true result by 1/2 an ulp or less. This is because such methods, if they are just slightly off, can always be pushed towards the true result by iterative methods, while transcendental functions, due to the [table-maker's dilemma](https://en.wikipedia.org/wiki/Table-maker%27s_dilemma), can never be guaranteed to be rounded to the nearest ulp, and there is no way of knowing how many extra digits it could take to make sure the result is correctly rounded. This property holds just as much true for real numbers as it does for complex numbers. The cube root is non-transcendental. If you have an okay approximation of cbrt(x) = c, you can get an even better approximation by replacing c with (2c+x/c²)/3. For instance, if we have x = 2+11i, and c = 2+1.0000000000000002i, we find that 2c = 4+2.0000000000000004i, x/c² = 2+0.9999999999999996i, 2c+x/c² = 6+3i, and that divided by 3 = 2+i. Of course, in practice, we'd actually multiply by 0.3333333... at the end, instead of dividing by 3.
+
+There's a slight chance division might break the previously mentioned IEEE 754 specification. I've yet to see any examples of it doing so, but if I do, I'll add on an extra line of code to replace r≈1/x with r = r + r(1-xr) (one iteration of Newton-Raphson division).
+
 ## Other:
+
+I might add "import Math" to the Mafs class. Or I might not. On one hand, it makes it way easier to call math functions of doubles. On the other hand, it could potentially override other Processing functions. I'll have to look into it.
 
 I plan on making the code for the polygamma reflector function better organized.  Simply because I wrote that code a long time ago, and can't *really* understand what's going on in it.  The only reason I didn't organize it before submitting this library is because it requires computing the n-th derivative of the cotangent, which is quite a hefty bit of work.  And to reorganize it would require looking through the notebooks of math work I have, find which one(s) have that particular calculation in it, and try to reverse engineer how the algorithm I'd see got me to that code result.  Then make sure there aren't any exceptions...
 
@@ -81,10 +103,6 @@ I'm probably going to have to make the loggamma, digamma, and polygamma function
 Part of the solution to the aforementioned problem might to be to add more Bernoulli numbers.  That might make things easier for those of you using this to develop extreme math algorithms.  All three of you.  Or, the solution might actually be to loop through fewer Bernoulli numbers.  Technically, the Stirling approximation diverges eventually, since the Bernoulli numbers B_n go up at a rate of O(n!/(2π)^n), it just takes them a while to actually start increasing.  And by B_14, we've already reached the point where they start increasing.
 
 Speaking of Bernoulli numbers, I might also add the Bernoulli polynomials to the library.  You might end up using them, and also they will come in handy when computing the polylogarithms.  Which should probably come around in update 1.3.0? After the error functions in 1.1, and the Riemann zeta functions in 1.2.  I think.  They're not anything big, but they do allow you to compute the K function and Barnes G function, which were both things I wanted to add with the gamma functions, but I couldn't, because I needed to add polylogarithms first!  Polylogarithms are a requisite to calculate the Barnes G function.
-
-Also, possibly in an upcoming patch, I might have to change `Bernoulli` to either `bernoulli` or `BERNOULLI`.  Depending on if I plan on making it a constant array.  I mean, making an array final doesn't prevent people from editing it, it just prevents them from changing its size.  For that reason, I might even have to change it to be a private data member and add a getter function to access them.
-
-Something else that'll have to come out in an upcoming patch (or the 1.1 update) is a bug fix.  It appears that if you feed exactly one input into the logSum function, the result will always be 0.  It's supposed to be the logarithm of that one input, but instead it's 0.  This is a minor oversight, and can be easily fixed.  Another bug that needs to be fixed is that the fact that, if you plug in the Gudermannian function for values close to an odd multiple of πi/2 OTHER THAN ±πi/2, the answer will be wrong.  This is due to an oversight, where I told the function to approximate the cosh as z±πi/2.  Instead, it should do that to z2, the computed value for the adjusted value of z MOD 2πi restricted to the range (-πi,πi].  Just like the previously mentioned bug, this is pretty easy to fix.
 
 I might also (possibly?) have to make the gamma function more accurate.  It uses the Lanczos approximation, which is pretty good.  But it appears to be way off for certain values.  For instance, gamma(new Complex(9.9375)) is off by 13 ulps.  If I were to fix this, I'd have to learn how to generate Lanczos coefficients (you caught me, I stole the coefficients currently in use from Wikipedia) to a suitable accuracy.  For some reason, every time I try doing it, the coefficients are way off.  Then again, that was a while ago, before I knew how to use BigDecimal numbers, so I might as well give it another shot.
 
