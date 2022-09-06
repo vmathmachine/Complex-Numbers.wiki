@@ -10,9 +10,9 @@ So you can more easily square doubles.
 
 So you can more easily cube doubles.
 
-**double nCr(double)**
+**long nCr(int, int)**
 
-**double nPr(double)**
+**long nPr(int, int)**
 
 So you can perform the permutations and combinations functions without worrying about overflow or divide by 0.
 
