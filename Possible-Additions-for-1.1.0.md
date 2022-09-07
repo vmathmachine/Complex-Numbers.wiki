@@ -12,9 +12,7 @@ So you can more easily cube doubles.
 
 **long nCr(int, int)**
 
-**long nPr(int, int)**
-
-So you can perform the permutations and combinations functions without worrying about overflow or divide by 0.
+So you can perform the combination function without worrying about overflow or divide by 0.
 
 ## In Complex:
 
