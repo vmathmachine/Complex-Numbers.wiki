@@ -18,13 +18,17 @@ So you can perform the combination function without worrying about overflow or d
 
 **Complex[] fsincos()**
 
-Computes the sine and cosine simultaneously.  This might be added because both cos and sin require computing sin(re), cos(re), sinh(im), and cosh(im). If you compute the cosine and sine of a complex number, you compute each of those values twice.  So why not create a function that computes those values once, then uses them to compute the complex cosine and sine simultaneously?
+Computes the sine and cosine simultaneously.  This will be added because both cos and sin require computing sin(re), cos(re), sinh(im), and cosh(im). If you compute the cosine and sine of a complex number, you compute each of those values twice.  So why not create a function that computes those values once, then uses them to compute the complex cosine and sine simultaneously?
 
 **double ulpMin()**
 
 **double ulpMax()**
 
 Computes the ulp (unit in the last place) for a given complex number.  For real numbers, the ulp is essentially the smallest positive number you can add to the inputted number and still get a different number.  If you add anything smaller, the difference won't be recognized.  Ulps are always powers of 2.  For complex numbers, there are 2 ways to compute the ulp: either take the ulp of the maximum of the real and imaginary components, or take the ulp of the minimum of said components.  If a number is at least as big as the former, adding it to the input is guaranteed to yield a different number.  If a number is smaller than the latter, adding it to the input is guaranteed to yield the same number.  Both the real and imaginary parts usually have different levels of precision, thus they usually have different ulps, thus there must be two different ulp functions.  If you're wondering why I don't just have ulpReal and ulpImag, the answer is because that could be easily compressed in one line (Math.ulp(z.re), Math.ulp(z.im)), whereas the min and max ulp are much more complicated to compress (Math.ulp(Math.max(Math.abs(z.re), Math.abs(z.im))), Math.ulp(Math.min(Math.abs(z.re), Math.abs(z.im)))).
+
+**double scalb(int scaleFactor)**
+
+Returns the product with the instance and 2^scaleFactor.
 
 ## In Cpx2:
 
@@ -76,7 +80,7 @@ The error functions have already been written, and appear to be very accurate fo
 
 ## Bug Fixes (might occur in an upcoming patch):
 
-If you feed exactly one input into the logSum function, the result will always be 0.  It's supposed to be the logarithm of that one input, but instead it's 0.  This is a minor oversight, and can be easily fixed.
+If you feed exactly one input into the logSum function, the result will always be 0.  It's supposed to be the logarithm of that one input, but instead it's 0.  This is a minor oversight, and is pretty easy to fix.
 
 If you plug in the Gudermannian function for values close to an odd multiple of πi/2 OTHER THAN ±πi/2, the answer will be wrong.  This is due to an oversight, where I told the function to approximate the cosh as z±πi/2.  Instead, it should do that to z2, the computed value for the adjusted value of z MOD 2πi restricted to the range (-πi,πi].  Just like the previously mentioned bug, this is pretty easy to fix.
 
@@ -96,7 +100,7 @@ I plan on making the code for the polygamma reflector function better organized.
 
 The factorial(int) function might start throwing an ArithmeticException when the input is negative.  Or it might not, since returning the maximum long integer guarantees that division by it will always result in zero, unless the numerator is either the maximum long integer, or it's a floating point.
 
-I should probably change the code for `inv`, `log`, and other functions, so that in the case of an overflow or underflow, instead of dividing by the lazyabs and readjusting for that change, it instead multiplies by some large/small integer power of 2, then performs adjustments afterward.
+The `abs`, `inv`, and `log` functions will be changed so that, in the case of overflow/underflow, instead of dividing by the lazy absolute value, performing the function, then readjusting based on that change, we instead divide/multiply by 2 to the power of 1022, then adjust for that change. It's more efficient this way, since the `scalb` function with ±1022 as a scale factor is more efficient than both multiplication and division, and it's more accurate since multiplying by an exact power of 2 is an operation guaranteed not to change the precision of the end result (except when doing so gives you ∞ or a subnormal number, which cannot happen since we're being taken closer to 1).
 
 I'm probably going to have to make the loggamma, digamma, and polygamma functions more accurate...somehow.  If you try adding the Mascheroni constant to digamma(1), you don't get 0, even though you really, really, really should.  This kinda diminishes most of the purpose of the digamma function if adding `GAMMA` to it doesn't return the harmonic sum up to that point, it just returns something kinda close to it.
 
