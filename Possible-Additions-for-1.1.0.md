@@ -1,32 +1,34 @@
 The following are possible additions for the next update.  Not all entries are guaranteed, and the list is not exhaustive.
 
+For my own sake, I'm going to put (completed) after each change I've created. It doesn't mean the item has already been added to the newest release, or even that it's 100% bug tested, but it does mean that that step has been completed, and might give you an indication of my progress with this update.
+
 ## In Mafs:
 
-**double sq(double)**
+**double sq(double)** (completed)
 
 So you can more easily square doubles.
 
-**double cub(double)**
+**double cub(double)** (completed)
 
 So you can more easily cube doubles.
 
-**long nCr(int, int)**
+**long nCr(int, int)** (almost completed)
 
 So you can perform the combination function without worrying about overflow or divide by 0.
 
 ## In Complex:
 
-**Complex[] fsincos()**
+**Complex[] fsincos()** (completed)
 
 Computes the sine and cosine simultaneously.  This will be added because both cos and sin require computing sin(re), cos(re), sinh(im), and cosh(im). If you compute the cosine and sine of a complex number, you compute each of those values twice.  So why not create a function that computes those values once, then uses them to compute the complex cosine and sine simultaneously?
 
-**double ulpMin()**
+**double ulpMin()** (completed)
 
-**double ulpMax()**
+**double ulpMax()** (completed)
 
 Computes the ulp (unit in the last place) for a given complex number.  For real numbers, the ulp is essentially the smallest positive number you can add to the inputted number and still get a different number.  If you add anything smaller, the difference won't be recognized.  Ulps are always powers of 2.  For complex numbers, there are 2 ways to compute the ulp: either take the ulp of the maximum of the real and imaginary components, or take the ulp of the minimum of said components.  If a number is at least as big as the former, adding it to the input is guaranteed to yield a different number.  If a number is smaller than the latter, adding it to the input is guaranteed to yield the same number.  Both the real and imaginary parts usually have different levels of precision, thus they usually have different ulps, thus there must be two different ulp functions.  If you're wondering why I don't just have ulpReal and ulpImag, the answer is because that could be easily compressed in one line (Math.ulp(z.re), Math.ulp(z.im)), whereas the min and max ulp are much more complicated to compress (Math.ulp(Math.max(Math.abs(z.re), Math.abs(z.im))), Math.ulp(Math.min(Math.abs(z.re), Math.abs(z.im)))).
 
-**double scalb(int scaleFactor)**
+**double scalb(int scaleFactor)** (completed)
 
 Returns the product with the instance and 2^scaleFactor.
 
@@ -34,13 +36,13 @@ Returns the product with the instance and 2^scaleFactor.
 
 The main additions to Cpx2 will be for functions related to the error function.  To make a long story short: They're helpful functions for certain calculus problems.  I was originally going to add some stuff about how stupid the definitions are of the error functions and all the illogical steps made in their conception, but I'm just going to save that for the article on the functions themselves, when this update is released.  To avoid confusion, I'm going to lie and pretend that the erf function is the integral of e^-x², instead of 2/√(π)\*e^-x².
 
-### **Complex erf(Complex z)** (Main Addition)
+### **Complex erf(Complex z)** (Main Addition) (completed)
 
 Computes what's known as the error function.  This function was originally conceptualized to compute the area under the bell curve.  The bell curve (μ=0, σ=1) can be plotted out by y = e^(-x²/2)/√(2π).  In order to find the area under the curve, we simply take the integral of that function.  The error function can be used for this purpose, as it computes the integral of e^-x² dx, evaluated from 0 to z.  If we scale the input by 1/√(2), and scale the output by 1/√(π), we get the area under the bell curve.  It's called the error function because calculating that area calculates the chance that there isn't an error; the chance of being within that range.
 
 And guess what?  Integrals still work for complex numbers, so this function works for complex numbers as well!  To see why this can be useful, read the entries below.
 
-**Complex erfi(Complex z)**
+**Complex erfi(Complex z)** (completed)
 
 Computes what's known as the imaginary error function.  This function is to the error function what sinh is to sin, or what tanh is to tan.  It's essentially just erf(z\*i)/i.  Just as the erf function computes the integral of e^-x², the erfi function computes the integral of e^+x².  How is this useful?
 
@@ -48,13 +50,13 @@ Computes what's known as the imaginary error function.  This function is to the 
 
 I don't really know.  It doesn't really have any specific applications, like with the error function, it's more or less just an integral that happens to come up every once in a while, and can't be computed using elementary functions.  So it's good to have around, at least.
 
-**Complex fresnelC(Complex z)**
+**Complex fresnelC(Complex z)** (completed)
 
-**Complex fresnelS(Complex z)**
+**Complex fresnelS(Complex z)** (completed)
 
 Computes what are known as the Fresnel integrals.  Technically, the notations for these functions are C(z) and S(z), but that notation is a bit ambiguous, so we're putting frensel before it.  Fresnel C computes the integral of cos(x²), while Fresnel S computes the integral of sin(x²).  Due to Euler's identity, these are equivalent to the integrals of (e^(x²i)+e^(-x²i))/2 and (e^(x²i)-e^(-x²i))/(2i).  As such, these can be computed using the error function, with inputs proportional to √(i) and √(-i).  These integrals are useful, as plotting the parametric x(t)=C(t), y(t)=S(t) plots out what's known as the Euler spiral.  Which, apart from just being pretty to look at, is also the theoretical path of motion for a car that's moving forward while turning at a constant angular acceleration (not to be confused with a circle, the path of a car turning at a constant angular velocity).
 
-**Complex erfc(Complex z)**
+**Complex erfc(Complex z)** (completed)
 
 What's known as the complementary error function.  While the error function yields the area between 0 and z under the bell curve, the complementary error function yields the area between z and ∞.  This exists primarily because it allows you to compute the error function more precisely for values far from 0.
 
@@ -80,11 +82,11 @@ The error functions have already been written, and appear to be very accurate fo
 
 ## Bug Fixes (might occur in an upcoming patch):
 
-If you feed exactly one input into the logSum function, the result will always be 0.  It's supposed to be the logarithm of that one input, but instead it's 0.  This is a minor oversight, and is pretty easy to fix.
+If you feed exactly one input into the logSum function, the result will always be 0.  It's supposed to be the logarithm of that one input, but instead it's 0.  This is a minor oversight, and is pretty easy to fix. (completed)
 
-If you plug in the Gudermannian function for values close to an odd multiple of πi/2 OTHER THAN ±πi/2, the answer will be wrong.  This is due to an oversight, where I told the function to approximate the cosh as z±πi/2.  Instead, it should do that to z2, the computed value for the adjusted value of z MOD 2πi restricted to the range (-πi,πi].  Just like the previously mentioned bug, this is pretty easy to fix.
+If you plug in the Gudermannian function for values close to an odd multiple of πi/2 OTHER THAN ±πi/2, the answer will be wrong.  This is due to an oversight, where I told the function to approximate the cosh as z±πi/2.  Instead, it should do that to z2, the computed value for the adjusted value of z MOD 2πi restricted to the range (-πi,πi].  Just like the previously mentioned bug, this is pretty easy to fix. (completed)
 
-The div function will need to be adjusted. As it is right now, when you divide a small number by a subnormal number, you get ∞. Sometimes this is right, sometimes it's wrong. What it's doing is computing the reciprocal of the subnormal number (Infinity) and multiplying by that small number. I didn't see this as a problem to get worked up over, at first. However, I currently want the `Complex` class to uphold a specific relationship with doubles. Namely, any equation with doubles as the inputs should yield the exact same result if real-valued Complex numbers are the inputs, except when the former yields undefined (i.e. sqrt(-1) vs. sqrt(-1+0i)). In order to preserve this property, I must fix this bug.
+The div function will need to be adjusted. As it is right now, when you divide a small number by a subnormal number, you get ∞. Sometimes this is right, sometimes it's wrong. What it's doing is computing the reciprocal of the subnormal number (Infinity) and multiplying by that small number. I didn't see this as a problem to get worked up over, at first. However, I currently want the `Complex` class to uphold a specific relationship with doubles. Namely, any equation with doubles as the inputs should yield the exact same result if real-valued Complex numbers are the inputs, except when the former yields undefined (i.e. sqrt(-1) vs. sqrt(-1+0i)). In order to preserve this property, I must fix this bug. (completed)
 
 Possibly in an upcoming patch, I might have to change `Bernoulli` to either `bernoulli` or `BERNOULLI`.  Depending on if I plan on making it a constant array.  I mean, making an array final doesn't prevent people from editing it, it just prevents them from changing its size.  For that reason, I might even have to change it to be a private data member and add a getter function to access them.
 
@@ -96,13 +98,13 @@ Division also seems to somewhat break the IEEE 754 standard on occasion, often b
 
 I might add "import Math" to the Mafs class. Or I might not. On one hand, it makes it way easier to call math functions of doubles. On the other hand, it could potentially override other Processing functions. I'll have to look into it.
 
-I plan on making the code for the polygamma reflector function better organized.  Simply because I wrote that code a long time ago, and can't *really* understand what's going on in it.  The only reason I didn't organize it before submitting this library is because it requires computing the n-th derivative of the cotangent, which is quite a hefty bit of work.  And to reorganize it would require looking through the notebooks of math work I have, find which one(s) have that particular calculation in it, and try to reverse engineer how the algorithm I'd see got me to that code result.  Then make sure there aren't any exceptions...
+I plan on making the code for the polygamma reflector function better organized.  Simply because I wrote that code a long time ago, and can't *really* understand what's going on in it.  The only reason I didn't organize it before submitting this library is because it requires computing the n-th derivative of the cotangent, which is quite a hefty bit of work.  And to reorganize it would require looking through the notebooks of math work I have, find which one(s) have that particular calculation in it, and try to reverse engineer how the algorithm I'd see got me to that code result. Then make sure there aren't any exceptions...
 
 The factorial(int) function might start throwing an ArithmeticException when the input is negative.  Or it might not, since returning the maximum long integer guarantees that division by it will always result in zero, unless the numerator is either the maximum long integer, or it's a floating point.
 
-The `abs`, `inv`, and `log` functions will be changed so that, in the case of overflow/underflow, instead of dividing by the lazy absolute value, performing the function, then readjusting based on that change, we instead divide/multiply by 2 to the power of 1022, then adjust for that change. It's more efficient this way, since the `scalb` function with ±1022 as a scale factor is more efficient than both multiplication and division, and it's more accurate since multiplying by an exact power of 2 is an operation guaranteed not to change the precision of the end result (except when doing so gives you ∞ or a subnormal number, which cannot happen since we're being taken closer to 1).
+The `abs`, `inv`, and `log` functions will be changed so that, in the case of overflow/underflow, instead of dividing by the lazy absolute value, performing the function, then readjusting based on that change, we instead divide/multiply by 2 to the power of 1022, then adjust for that change. It's more efficient this way, since the `scalb` function with ±1022 as a scale factor is more efficient than both multiplication and division, and it's more accurate since multiplying by an exact power of 2 is an operation guaranteed not to change the precision of the end result (except when doing so gives you ∞ or a subnormal number, which cannot happen since we're being taken closer to 1). (completed)
 
-I'm probably going to have to make the loggamma, digamma, and polygamma functions more accurate...somehow.  If you try adding the Mascheroni constant to digamma(1), you don't get 0, even though you really, really, really should.  This kinda diminishes most of the purpose of the digamma function if adding `GAMMA` to it doesn't return the harmonic sum up to that point, it just returns something kinda close to it.
+I'm probably going to have to make the loggamma, digamma, and polygamma functions more accurate...somehow.  If you try adding the Mascheroni constant to digamma(1), you don't get 0, even though you really, really, really should.  This kinda diminishes most of the purpose of the digamma function if adding `GAMMA` to it doesn't return the harmonic sum up to that point, it just returns something kinda close to it. (VERY DIFFICULT, fixing this is almost certainly going to be the majority of the work I put into this update)
 
 Part of the solution to the aforementioned problem might to be to add more Bernoulli numbers.  That might make things easier for those of you using this to develop extreme math algorithms.  All three of you.  Or, the solution might actually be to loop through fewer Bernoulli numbers.  Technically, the Stirling approximation diverges eventually, since the Bernoulli numbers B_n go up at a rate of O(n!/(2π)^n), it just takes them a while to actually start increasing.  And by B_14, we've already reached the point where they start increasing.
 
